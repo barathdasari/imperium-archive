@@ -201,3 +201,36 @@
   .image-card h3{font-size:20px}
   .panel-heading h2{font-size:clamp(25px,7vw,32px)}
 }
+
+/* Archive-wide search */
+.topbar{overflow:visible}
+.header-actions{display:flex;align-items:center;gap:22px}
+.global-search-trigger{
+  display:flex;align-items:center;gap:7px;border:1px solid rgba(205,169,115,.42);
+  padding:9px 12px;background:rgba(20,17,13,.28);color:#dfc59f;cursor:pointer;
+  font:10px 'IBM Plex Mono',monospace;letter-spacing:.13em
+}
+.global-search-trigger:first-letter{font-size:18px}
+.global-search-trigger:hover,.global-search-trigger.is-open{border-color:#d0aa76;background:rgba(190,150,95,.12)}
+.global-search-panel{
+  position:absolute;z-index:20;right:5.5%;top:calc(100% + 1px);width:min(430px,88vw);
+  padding:20px;background:rgba(20,18,15,.98);border:1px solid rgba(205,169,115,.45);
+  box-shadow:0 18px 50px rgba(0,0,0,.42);backdrop-filter:blur(18px)
+}
+.global-search-panel label{display:block;color:#c6a779;font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em;margin-bottom:10px}
+.global-search-panel input{width:100%;padding:13px 14px;background:#100f0d;border:1px solid #65523c;color:#eee4d4;outline:none;font:13px 'DM Sans',sans-serif}
+.global-search-panel input:focus{border-color:#d0aa76}
+.global-search-results{display:grid;margin-top:10px;max-height:340px;overflow:auto}
+.global-search-results button{display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;padding:12px 4px;border:0;border-bottom:1px solid rgba(205,169,115,.16);background:transparent;color:#e9ddc9;cursor:pointer}
+.global-search-results button:hover{background:rgba(190,150,95,.1)}
+.global-search-results button span{grid-column:1/-1;color:#a88b62;font:8px 'IBM Plex Mono',monospace;letter-spacing:.14em}
+.global-search-results button strong{font:14px 'Dune Rise','Cinzel',serif;font-weight:400;letter-spacing:.04em}
+.global-search-results button small{align-self:center;color:#9e927f;font:8px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.global-search-results p{color:#b9ad9c;font-size:12px}
+@media(max-width:700px){
+  .header-actions{position:absolute;right:6%;top:12px}
+  .global-search-trigger{padding:6px 8px;font-size:0;gap:0}
+  .global-search-trigger:first-letter{font-size:20px}
+  .global-search-panel{right:3%;width:94vw}
+  .sound-toggle{display:none}
+}
