@@ -255,6 +255,39 @@ function ArrakisGlobe({selectedRegion,onSelect}:{selectedRegion:string;onSelect:
  </>
 }
 
+
+const planetPalettes: Record<string,{base:string;light:string;shadow:string;atmosphere:string}> = {
+ 'Caladan':{base:'#426d70',light:'#a5c9b9',shadow:'#203b49',atmosphere:'#8bc4d0'},
+ 'Giedi Prime':{base:'#343638',light:'#aaa99f',shadow:'#101214',atmosphere:'#8b9295'},
+ 'Kaitain':{base:'#778b9a',light:'#d2c8a7',shadow:'#354653',atmosphere:'#a9c9d4'},
+ 'Salusa Secundus':{base:'#86694e',light:'#c39b70',shadow:'#3c3029',atmosphere:'#b28b67'}
+}
+function PlanetaryGlobe({planet}:{planet:string}) {
+ const palette=planetPalettes[planet] ?? planetPalettes['Kaitain']
+ const geometry=useMemo(()=>{
+  const g=new THREE.SphereGeometry(2,144,104),p=g.attributes.position,colors:number[]=[]
+  const base=new THREE.Color(palette.base),light=new THREE.Color(palette.light),shadow=new THREE.Color(palette.shadow)
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
+   const broad=Math.sin(x*5.2+z*3.1)*Math.cos(y*6.8-z*2.4)
+   const fine=Math.sin((x-z)*17+y*11)*0.18
+   const bands=planet==='Caladan'?Math.sin(y*22+x*2)*0.12:planet==='Giedi Prime'?Math.sin((x+z)*13)*0.16:Math.sin(y*13-z*4)*0.08
+   const tone=broad+fine+bands
+   const color=tone>0?base.clone().lerp(light,Math.min(.72,tone*.48)):base.clone().lerp(shadow,Math.min(.78,-tone*.58))
+   colors.push(color.r,color.g,color.b)
+  }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g
+ },[planet,palette])
+ return <>
+  <mesh geometry={geometry}><meshStandardMaterial vertexColors roughness={planet==='Caladan'?.72:1} metalness={planet==='Giedi Prime'?.12:0}/></mesh>
+  {planet==='Caladan' && <mesh scale={1.012}><sphereGeometry args={[2,72,72]}/><meshBasicMaterial color="#b6d5d1" transparent opacity={.08} side={THREE.BackSide}/></mesh>}
+  <mesh scale={1.055}><sphereGeometry args={[2,64,64]}/><meshBasicMaterial color={palette.atmosphere} transparent opacity={.075} side={THREE.BackSide}/></mesh>
+  <ambientLight intensity={.72}/><directionalLight position={[-4,5,5]} intensity={2.7} color="#ffe0bd"/><pointLight position={[4,-2,-4]} intensity={12} distance={15} color={palette.atmosphere}/>
+  <Stars radius={30} depth={20} count={650} factor={1.1} saturation={0} fade/>
+  <OrbitControls enablePan={false} minDistance={4.2} maxDistance={7.5} rotateSpeed={.52}/>
+ </>
+}
+
 function CameraDrift() {
   const camera = useThree(state => state.camera)
   useFrame(({ clock }) => { const t = clock.elapsedTime; camera.position.x = Math.sin(t * .075) * .42; camera.position.y = 3.5 + Math.sin(t * .11) * .12; camera.lookAt(0, 0, -20) })
@@ -343,11 +376,13 @@ export default function App() {
             </div>
           </div> })()}
         </section>}
-        {active === 'Universe' && planetFocus === 'Arrakis' && <section className="arrakis-3d-explorer" aria-label="Interactive three-dimensional Arrakis globe">
- <div className="arrakis-3d-heading"><div><span className="eyebrow">PLANETARY SURFACE MODEL · INTERACTIVE</span><h3>Arrakis, in three dimensions</h3><p>Drag to rotate · Scroll or pinch to zoom · Select a marker to inspect a film-indexed region.</p></div><span className="model-status">SCHEMATIC MODEL</span></div>
- <div className="arrakis-3d-layout"><div className="arrakis-canvas"><Canvas camera={{position:[0,0,6.4],fov:42}} dpr={[1,1.5]} gl={{antialias:true,powerPreference:'low-power'}}><ArrakisGlobe selectedRegion={locationFocus ?? 'arrakis-arrakeen'} onSelect={setLocationFocus}/></Canvas><span className="globe-caption">ARRAKIS · PROCEDURAL TERRAIN</span></div>
- <div className="arrakis-region-panel"><span className="eyebrow">REGION INDEX</span>{arrakisRegions.map((region,index)=><button key={region.id} className={locationFocus===region.id?'arrakis-region active':'arrakis-region'} onClick={()=>setLocationFocus(region.id)}><span>{String(index+1).padStart(2,'0')}</span><strong>{region.name}</strong><small>{region.kind}</small></button>)}{(()=>{const region=arrakisRegions.find(item=>item.id===locationFocus);return region?<div className="arrakis-region-detail"><span>{region.kind.toUpperCase()}</span><p>{region.note}</p></div>:null})()}</div></div>
- <p className="arrakis-model-note">GEOGRAPHIC LIMITATION: this is an illustrative, rotatable terrain model. Marker positions are schematic and are not canonical coordinates, measured distances or a complete map from the films.</p>
+        {active === 'Universe' && <section className="arrakis-3d-explorer" aria-label="Interactive three-dimensional planetary explorer">
+ <div className="arrakis-3d-heading"><div><span className="eyebrow">PLANETARY SURFACE MODEL · INTERACTIVE</span><h3>{planetFocus === 'Arrakis' ? 'Arrakis, in three dimensions' : planetFocus + ' · planetary model'}</h3><p>Drag to rotate · Scroll or pinch to zoom · Select a world above to explore its visual environment.</p></div><span className="model-status">SCHEMATIC MODEL</span></div>
+ <div className="arrakis-3d-layout">
+  <div className="arrakis-canvas">{planetFocus === 'Arrakis' ? <Canvas camera={{position:[0,0,6.4],fov:42}} dpr={[1,1.5]} gl={{antialias:true,powerPreference:'low-power'}}><ArrakisGlobe selectedRegion={locationFocus ?? 'arrakis-arrakeen'} onSelect={setLocationFocus}/></Canvas> : <Canvas key={planetFocus} camera={{position:[0,0,6.4],fov:42}} dpr={[1,1.5]} gl={{antialias:true,powerPreference:'low-power'}}><PlanetaryGlobe planet={planetFocus}/></Canvas>}<span className="globe-caption">{planetFocus.toUpperCase()} · PROCEDURAL VISUALISATION</span></div>
+  {planetFocus === 'Arrakis' ? <div className="arrakis-region-panel"><span className="eyebrow">REGION INDEX</span>{arrakisRegions.map((region,index)=><button key={region.id} className={locationFocus===region.id?'arrakis-region active':'arrakis-region'} onClick={()=>setLocationFocus(region.id)}><span>{String(index+1).padStart(2,'0')}</span><strong>{region.name}</strong><small>{region.kind}</small></button>)}{(()=>{const region=arrakisRegions.find(item=>item.id===locationFocus);return region?<div className="arrakis-region-detail"><span>{region.kind.toUpperCase()}</span><p>{region.note}</p></div>:null})()}</div> : <div className="arrakis-region-panel planetary-summary"><span className="eyebrow">WORLD PROFILE</span><div className="planet-summary-row"><span>ENVIRONMENT</span><p>{planetIntel[planetFocus]?.environment}</p></div><div className="planet-summary-row"><span>STRATEGIC ROLE</span><p>{planetIntel[planetFocus]?.strategicValue}</p></div><div className="planet-summary-row"><span>FILM RECORD</span><p>{planetIntel[planetFocus]?.filmEvidence}</p></div><button className="back-button planet-open" onClick={()=>{const record=archive.Universe.entries.find(item=>item.name===planetFocus);if(record)setSelected(record)}}>OPEN FULL DOSSIER ↗</button></div>}
+ </div>
+ <p className="arrakis-model-note">GEOGRAPHIC LIMITATION: these are procedural visualisations, not scanned planetary surfaces. Only Arrakis has illustrative region markers; all marker positions are schematic, and the films do not establish a complete planetary map or measured coordinates.</p>
 </section>}
 {active === 'Universe' && <section className="film-location-index" aria-label="Film-based location index">
           <div className="location-index-head"><div><span className="eyebrow">SCENE-LEVEL EVIDENCE INDEX</span><h3>Places on the film record</h3><p>Locations are grouped by world. Select a record to see the film sequence and the limits of what can be mapped.</p></div><span>{filmLocations.filter(item => item.world === planetFocus).length.toString().padStart(2,'0')} RECORDS · {planetFocus.toUpperCase()}</span></div>
