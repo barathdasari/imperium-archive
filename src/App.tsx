@@ -102,7 +102,14 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Entry | null>(null)
   const [webglFailed, setWebglFailed] = useState(false)
+  const [globalSearchOpen, setGlobalSearchOpen] = useState(false)
+  const [globalQuery, setGlobalQuery] = useState('')
   const data = active ? archive[active] : null
+  const globalMatches = globalQuery.trim().length > 0
+    ? areas.flatMap(section => archive[section].entries
+      .filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail + ' ' + item.related.join(' ')).toLowerCase().includes(globalQuery.toLowerCase()))
+      .map(item => ({ section, item }))).slice(0, 8)
+    : []
   const entries = data?.entries.filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())) ?? []
   const openRelated = (name: string) => {
     for (const section of areas) { const found = archive[section].entries.find(entry => entry.name.toLowerCase() === name.toLowerCase()); if (found) { setActive(section); setQuery(''); setSelected(found); return } }
@@ -113,8 +120,19 @@ export default function App() {
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <button className="wordmark" onClick={() => { setActive(null); setSelected(null); setQuery('') }}><span className="sigil">✳</span><span>IMPERIUM <i>ARCHIVE</i></span></button>
-      <nav className="desktop-nav" aria-label="Archive sections">{areas.map(item => <button className={active === item ? 'nav-active' : ''} key={item} onClick={() => { setActive(item); setSelected(null); setQuery('') }}>{item}</button>)}</nav>
-      <span className="sound-toggle"><span className="sound-dot" /> SOUND SYSTEM IN DEVELOPMENT</span>
+      <nav className="desktop-nav" aria-label="Archive sections">{areas.map(item => <button className={active === item ? 'nav-active' : ''} key={item} onClick={() => { setActive(item); setSelected(null); setQuery(''); setGlobalSearchOpen(false) }}>{item}</button>)}</nav>
+      <div className="header-actions">
+        <button className={globalSearchOpen ? 'global-search-trigger is-open' : 'global-search-trigger'} aria-label="Search the entire archive" aria-expanded={globalSearchOpen} onClick={() => { setGlobalSearchOpen(value => !value); setGlobalQuery('') }}>⌕ <span>SEARCH</span></button>
+        <span className="sound-toggle"><span className="sound-dot" /> SOUND SYSTEM IN DEVELOPMENT</span>
+      </div>
+      {globalSearchOpen && <div className="global-search-panel">
+        <label htmlFor="global-archive-search">SEARCH THE ENTIRE ARCHIVE</label>
+        <input id="global-archive-search" autoFocus value={globalQuery} onChange={event => setGlobalQuery(event.target.value)} placeholder="Character, planet, faction, concept..." />
+        {globalQuery.trim() && <div className="global-search-results">
+          {globalMatches.map(({section,item}) => <button key={section + item.name} onClick={() => { setActive(section); setSelected(item); setQuery(''); setGlobalSearchOpen(false); setGlobalQuery('') }}><span>{section.toUpperCase()}</span><strong>{item.name}</strong><small>{item.type}</small></button>)}
+          {globalMatches.length === 0 && <p>No matching records. Try a broader term.</p>}
+        </div>}
+      </div>}
     </header>
     {!active ? <section className="hero" id="home">
       <div className="hero-kicker"><span /> A FILM-CANON ENCYCLOPAEDIA <span /></div><p className="eyebrow">THE KNOWN UNIVERSE · FILM CONTINUITY</p><h1>THE IMPERIUM<br /><em>ARCHIVE</em></h1><p className="hero-subtitle">A CHRONICLE OF THE KNOWN UNIVERSE</p><div className="hero-rule"><span /></div><p className="hero-copy">History is written in the sands of Arrakis.<br />Every truth has a price. Every legend, a source.</p><button className="enter-button" onClick={() => setActive('Universe')}><span>ENTER THE ARCHIVE</span><b>↗</b></button><p className="intro-note">DUNE (2021) · DUNE: PART TWO (2024)</p>
