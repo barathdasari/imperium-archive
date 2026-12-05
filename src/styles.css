@@ -474,3 +474,8 @@
 .planet-summary-row>span{font-size:9px;letter-spacing:.15em;color:#d0a36e}
 .planet-summary-row p{font-size:11px;line-height:1.55;color:#c4b39c;margin:6px 0 0}
 .planetary-summary .planet-open{margin-top:auto;align-self:flex-start}
+
+/* Arrakis surface presentation */
+.arrakis-canvas{background:radial-gradient(ellipse at 48% 46%,rgba(175,117,66,.22),rgba(17,15,13,.12) 48%,rgba(7,8,9,.7) 100%)}
+.arrakis-canvas canvas{filter:saturate(.96) contrast(1.04)}
+.arrakis-3d-explorer{background:linear-gradient(145deg,rgba(25,20,16,.58),rgba(8,9,10,.78))}
