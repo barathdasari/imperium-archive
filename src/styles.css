@@ -433,3 +433,14 @@
  .location-detail{grid-template-columns:1fr;padding:13px}
  .location-detail>div:first-child{grid-column:auto}
 }
+
+
+/* Source-labelled deep planet dossiers */
+.lore-dossier{display:grid;gap:1.1rem;margin:2.2rem 0 2.6rem}
+.lore-section{padding:1.35rem 0 1.55rem;border-top:1px solid rgba(201,169,106,.25)}
+.lore-section-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.75rem;color:#9f927b;font:.62rem/1.4 monospace;letter-spacing:.14em}
+.lore-label{display:inline-block;padding:.35rem .55rem;border:1px solid rgba(201,169,106,.38);color:#d6b879;font:.58rem/1.2 monospace;letter-spacing:.13em}
+.lore-section h3{margin:.4rem 0 .8rem}
+.lore-section p{max-width:78ch;line-height:1.8}
+.lore-section .lore-source{margin-top:.9rem;color:#948b7b;font-size:.76rem;line-height:1.6}
+@media(max-width:640px){.lore-section{padding:1.05rem 0 1.2rem}.lore-section-head{align-items:flex-start;flex-direction:column;gap:.45rem}.lore-section p{font-size:.92rem;line-height:1.7}}
