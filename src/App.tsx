@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Sparkles, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { imageAssets, archiveGraphic } from './data/imageAssets'
+import { filmLocations } from './data/filmLocations'
 
 type Area = 'Universe' | 'Imperium' | 'Houses' | 'Characters' | 'Chronology' | 'Codex'
 type Entry = { name: string; type: string; note: string; image: string; imageAlt: string; source: string; sourceLabel: string; detail: string; evidence: string; film: string; related: string[] }
@@ -213,6 +214,7 @@ export default function App() {
   const [graphOpen, setGraphOpen] = useState(false)
   const [graphFocus, setGraphFocus] = useState('Paul Atreides')
   const [planetFocus, setPlanetFocus] = useState('Arrakis')
+  const [locationFocus, setLocationFocus] = useState<string | null>('arrakis-arrakeen')
   const data = active ? archive[active] : null
   const globalMatches = globalQuery.trim().length > 0
     ? areas.flatMap(section => archive[section].entries
@@ -279,6 +281,21 @@ export default function App() {
               <button className="back-button planet-open" onClick={() => setSelected(record)}>OPEN FULL DOSSIER ↗</button>
             </div>
           </div> })()}
+        </section>}
+        {active === 'Universe' && <section className="film-location-index" aria-label="Film-based location index">
+          <div className="location-index-head"><div><span className="eyebrow">SCENE-LEVEL EVIDENCE INDEX</span><h3>Places on the film record</h3><p>Locations are grouped by world. Select a record to see the film sequence and the limits of what can be mapped.</p></div><span>{filmLocations.filter(item => item.world === planetFocus).length.toString().padStart(2,'0')} RECORDS · {planetFocus.toUpperCase()}</span></div>
+          <div className="location-list">
+            {filmLocations.filter(item => item.world === planetFocus).map(item => <button key={item.id} className={locationFocus === item.id ? 'location-row active' : 'location-row'} onClick={() => setLocationFocus(item.id)}>
+              <span className="location-evidence">{item.evidence}</span><strong>{item.place}</strong><span className="location-film">{item.film}</span><span className="location-arrow">↗</span>
+            </button>)}
+            {filmLocations.filter(item => item.world === planetFocus).length === 0 && <p>No location records for this world.</p>}
+          </div>
+          {(() => { const item = filmLocations.find(location => location.id === locationFocus && location.world === planetFocus); if (!item) return null; return <article className="location-detail">
+            <div><span className="eyebrow">{item.world} · {item.evidence}</span><h4>{item.place}</h4><p className="location-sequence">{item.film} <span>—</span> {item.sequence}</p></div>
+            <div><span>WHAT THE FILMS SHOW</span><p>{item.whatTheFilmsShow}</p></div>
+            <div><span>BOUNDARY OF THE RECORD</span><p>{item.boundary}</p></div>
+          </article> })()}
+          <p className="location-map-note">MAP STATUS: SCHEMATIC INDEX ONLY. The films do not provide enough consistent geographic information to plot every location to true coordinates; no invented distances or placements are shown.</p>
         </section>}
         {active === 'Characters' && <div className="graph-launch"><div><span className="eyebrow">INTERACTIVE RELATIONSHIP ATLAS</span><p>Trace the alliances, kinship, rivalries and institutional ties that shape the people of the Imperium.</p></div><button className="back-button" onClick={() => setGraphOpen(value => !value)}>{graphOpen ? 'CLOSE RELATIONSHIP MAP' : 'OPEN RELATIONSHIP MAP'} ↗</button></div>}
          {active === 'Characters' && graphOpen && <section className="global-graph" aria-label="Interactive character relationship graph">
