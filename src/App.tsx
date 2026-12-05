@@ -168,7 +168,6 @@ export default function App() {
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false)
   const [globalQuery, setGlobalQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('ALL RECORDS')
-  const [spoilersRevealed, setSpoilersRevealed] = useState(false)
   const data = active ? archive[active] : null
   const globalMatches = globalQuery.trim().length > 0
     ? areas.flatMap(section => archive[section].entries
@@ -183,7 +182,7 @@ export default function App() {
     const partial = all.find(({entry}) => entry.name.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(entry.name.toLowerCase()))
     const match = exact ?? partial
     if (match) {
-      setActive(match.section); setQuery(''); setTypeFilter('ALL RECORDS'); setSelected(match.entry); setSpoilersRevealed(false)
+      setActive(match.section); setQuery(''); setTypeFilter('ALL RECORDS'); setSelected(match.entry)
       return
     }
     setGlobalSearchOpen(true); setGlobalQuery(name)
@@ -203,7 +202,7 @@ export default function App() {
         <label htmlFor="global-archive-search">SEARCH THE ENTIRE ARCHIVE</label>
         <input id="global-archive-search" autoFocus value={globalQuery} onChange={event => setGlobalQuery(event.target.value)} placeholder="Character, planet, faction, concept..." />
         {globalQuery.trim() && <div className="global-search-results">
-          {globalMatches.map(({section,item}) => <button key={section + item.name} onClick={() => { setActive(section); setSelected(item); setSpoilersRevealed(false); setQuery(''); setGlobalSearchOpen(false); setGlobalQuery('') }}><span>{section.toUpperCase()}</span><strong>{item.name}</strong><small>{item.type}</small></button>)}
+          {globalMatches.map(({section,item}) => <button key={section + item.name} onClick={() => { setActive(section); setSelected(item); setQuery(''); setGlobalSearchOpen(false); setGlobalQuery('') }}><span>{section.toUpperCase()}</span><strong>{item.name}</strong><small>{item.type}</small></button>)}
           {globalMatches.length === 0 && <p>No matching records. Try a broader term.</p>}
         </div>}
       </div>}
@@ -214,7 +213,6 @@ export default function App() {
       {selected ? <article className="dossier">
         <button className="back-button" onClick={() => setSelected(null)}>← BACK TO {active.toUpperCase()}</button>
         <div className="dossier-heading"><p className="eyebrow">{selected.type} · FILM CANON</p><h2>{selected.name}</h2><p>{selected.note}</p></div>
-        {selected.film.includes('Part Two') && !spoilersRevealed ? <div className="spoiler-gate"><span className="spoiler-label">SPOILER CLASSIFICATION · DUNE: PART TWO (2024)</span><h3>This dossier contains Part Two material.</h3><p>The overview, evidence notes, image and relationship map may reveal developments from the second film. The title and short description above are kept visible.</p><button className="reveal-spoilers" onClick={() => setSpoilersRevealed(true)}>REVEAL PART TWO DOSSIER ↗</button></div> : <>
         <div className="dossier-image"><img src={selected.image} alt={selected.imageAlt} /><span>{selected.film}</span></div>
         <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Connected records</h3>
         <p className="relationship-explainer">Connections are typed to distinguish kinship, allegiance, affiliation, opposition and influence. Records without a sufficiently specific typed edge remain labelled as associations. Context notes describe the film-supported basis; ambiguous or indirect links are not presented as proven family or command relationships.</p>
@@ -222,12 +220,11 @@ export default function App() {
           <div className="network-core"><span>FOCUS RECORD</span><strong>{selected.name}</strong></div>
           <div className="network-branches">{relationships.map((edge,index) => <button className="network-node typed-node" key={edge.name + edge.kind} onClick={() => openRelated(edge.name)}><span className="network-node-index">{String(index+1).padStart(2,'0')}</span><span className="network-edge-kind">{edge.kind}</span><strong>{edge.name}</strong><small>{edge.context}</small><span className="network-open">OPEN DOSSIER ↗</span></button>)}</div>
         </div>{selected.source && <a className="image-credit" href={selected.source} target="_blank" rel="noreferrer">{selected.sourceLabel} ↗</a>} {!selected.source && <p className="image-credit">{selected.sourceLabel}</p>}</div>
-        </>}
       </article> : <>
         <div className="panel-heading"><p className="eyebrow">{data?.kicker}</p><h2>{data?.title}</h2><p>{data?.description}</p></div>
         <div className="archive-tools"><button className="back-button" onClick={() => { setActive(null); setQuery(''); setTypeFilter('ALL RECORDS') }}>← RETURN TO ARRIVAL</button><input aria-label="Search this section" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search this section..." /></div>
         <div className="type-filters" aria-label="Filter records by type">{availableTypes.map(type => <button key={type} className={typeFilter === type ? 'type-filter active' : 'type-filter'} onClick={() => setTypeFilter(type)}>{type === 'ALL RECORDS' ? type : type}</button>)}</div>
-        {active === 'Chronology' && <p className="timeline-note">SEQUENCE OF EVENTS · NARRATIVE ORDER, NOT CALENDAR DATES</p>}<div className={active === 'Chronology' ? 'entry-grid timeline-grid' : 'entry-grid'}>{entries.map((entry, i) => <button className="entry-card image-card" key={entry.name} onClick={() => { setSelected(entry); setSpoilersRevealed(false) }}><img src={entry.image} alt={entry.imageAlt} loading="lazy" /><span className="entry-index">{String(i + 1).padStart(2, '0')} / {active?.toUpperCase()}</span><span className="entry-type">{entry.type}</span><h3>{entry.name}</h3><p>{entry.note}</p><span className="entry-status">OPEN DOSSIER ↗</span></button>)}</div>
+        {active === 'Chronology' && <p className="timeline-note">SEQUENCE OF EVENTS · NARRATIVE ORDER, NOT CALENDAR DATES</p>}<div className={active === 'Chronology' ? 'entry-grid timeline-grid' : 'entry-grid'}>{entries.map((entry, i) => <button className="entry-card image-card" key={entry.name} onClick={() => setSelected(entry)><img src={entry.image} alt={entry.imageAlt} loading="lazy" /><span className="entry-index">{String(i + 1).padStart(2, '0')} / {active?.toUpperCase()}</span><span className="entry-type">{entry.type}</span><h3>{entry.name}</h3><p>{entry.note}</p><span className="entry-status">OPEN DOSSIER ↗</span></button>)}</div>
         {entries.length === 0 && <p className="empty-state">No entries match that search.</p>}
         <p className="panel-note">FILM CONTINUITY ONLY · THIRD-PARTY FILM IMAGERY · RIGHTS REMAIN WITH RESPECTIVE OWNERS</p>
       </>}
