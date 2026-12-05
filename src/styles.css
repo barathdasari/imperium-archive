@@ -234,3 +234,9 @@
   .global-search-panel{right:3%;width:94vw}
   .sound-toggle{display:none}
 }
+
+/* Record taxonomy filters */
+.type-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid rgba(205,169,115,.18)}
+.type-filter{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(205,169,115,.32);background:rgba(25,21,16,.62);color:#b7a58b;cursor:pointer;font:9px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.type-filter:hover,.type-filter.active{color:#f0d5a8;border-color:#c59b65;background:rgba(177,130,72,.18)}
+@media(max-width:700px){.type-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px;margin-bottom:17px;scrollbar-width:none}.type-filters::-webkit-scrollbar{display:none}.type-filter{font-size:8px;padding:8px 10px}}
