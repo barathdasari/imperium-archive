@@ -113,7 +113,7 @@ const archive: Record<Area, { kicker: string; title: string; description: string
 }
 
 
-type RelationshipKind = 'KINSHIP' | 'ALLEGIANCE' | 'AFFILIATION' | 'OPPOSITION' | 'ALLIANCE' | 'MENTORSHIP' | 'POLITICAL INFLUENCE' | 'MARRIAGE / POLITICAL PACT' | 'ASSOCIATION'
+type RelationshipKind = 'KINSHIP' | 'SUCCESSION' | 'ALLEGIANCE' | 'AFFILIATION' | 'OPPOSITION' | 'ALLIANCE' | 'MENTORSHIP' | 'POLITICAL INFLUENCE' | 'MARRIAGE / POLITICAL PACT' | 'ASSOCIATION'
 type Relationship = { name: string; kind: RelationshipKind; context: string }
 const relationshipEdges: Record<string, Relationship[]> = {
   'Paul Atreides': [
@@ -192,6 +192,21 @@ const relationshipEdges: Record<string, Relationship[]> = {
   ],
   'Shadout Mapes': [
     { name: 'Fremen', kind: 'AFFILIATION', context: 'Fremen woman living within the Arrakeen household' }, { name: 'Lady Jessica', kind: 'ASSOCIATION', context: 'Encounter shaped by Fremen prophecy and ritual' }
+  ],
+  'Lady Margot Fenring': [
+    { name: 'Bene Gesserit', kind: 'AFFILIATION', context: 'Sisterhood operative' }, { name: 'Feyd-Rautha Harkonnen', kind: 'POLITICAL INFLUENCE', context: 'Assesses and influences him on Giedi Prime' }, { name: 'Baron Vladimir Harkonnen', kind: 'ASSOCIATION', context: 'Operates within the Harkonnen court' }
+  ],
+  'Shishakli': [
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Northern Fremen resistance fighter' }, { name: 'Chani', kind: 'ALLIANCE', context: 'Fellow fighter in the northern resistance' }, { name: 'Paul Atreides', kind: 'ASSOCIATION', context: 'Fights within the resistance around him' }, { name: 'Glossu Rabban', kind: 'OPPOSITION', context: 'Killed during Harkonnen operations against the Fremen' }
+  ],
+  'Reverend Mother Ramallo': [
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Spiritual authority among the southern Fremen' }, { name: 'Lady Jessica', kind: 'SUCCESSION', context: 'Jessica assumes the Reverend Mother role after the Water of Life ritual' }, { name: 'Water of Life', kind: 'ASSOCIATION', context: 'Presides over the ritual central to her final appearance' }
+  ],
+  'Lieutenant Lanville': [
+    { name: 'Gurney Halleck', kind: 'ALLEGIANCE', context: 'Serves among Gurney’s surviving Atreides fighters' }, { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Atreides officer and surviving loyalist' }
+  ],
+  'Herald of the Change': [
+    { name: 'House Corrino', kind: 'ALLEGIANCE', context: 'Delivers the Emperor’s formal decree' }, { name: 'Duke Leto Atreides', kind: 'ASSOCIATION', context: 'Announces the transfer of Arrakis to House Atreides' }, { name: 'House Atreides', kind: 'ASSOCIATION', context: 'Recipient of the imperial proclamation' }
   ]
 }
 
