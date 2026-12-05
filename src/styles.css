@@ -356,3 +356,46 @@
  .graph-controls select{width:100%}
  .graph-controls>span{margin-left:0}
 }
+
+
+/* Planetary intelligence explorer */
+.planet-explorer{max-width:1080px;margin:0 auto 28px;padding:20px;border:1px solid rgba(205,169,115,.32);background:linear-gradient(145deg,rgba(59,43,27,.34),rgba(15,14,12,.94));}
+.planet-explorer-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.planet-explorer-head .eyebrow,.planet-counter{color:#c5a477;font:9px 'IBM Plex Mono',monospace;letter-spacing:.15em}
+.planet-explorer-head h3{margin:8px 0 5px;color:#efe0c8;font:20px 'Dune Rise','Cinzel',serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.planet-explorer-head p{margin:0;color:#a99b87;font-size:12px;line-height:1.6}
+.planet-counter{white-space:nowrap;color:#8f806b}
+.planet-selector{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:13px}
+.planet-tab{display:grid;gap:6px;min-width:0;padding:12px 10px;text-align:left;border:1px solid rgba(205,169,115,.22);background:rgba(17,15,12,.72);color:#e7d8c2;cursor:pointer;transition:.2s}
+.planet-tab:hover,.planet-tab.active{border-color:#cba36e;background:rgba(137,98,52,.2)}
+.planet-tab>span{color:#b8996c;font:8px 'IBM Plex Mono',monospace;letter-spacing:.13em}
+.planet-tab strong{font:11px 'IBM Plex Mono',monospace;font-weight:500;overflow-wrap:anywhere}
+.planet-tab small{color:#948571;font:8px 'IBM Plex Mono',monospace;letter-spacing:.07em;line-height:1.4}
+.planet-intel{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.5fr);gap:18px;padding-top:14px;border-top:1px solid rgba(205,169,115,.18)}
+.planet-intel-visual{position:relative;min-height:290px;overflow:hidden;background:#1a1712}
+.planet-intel-visual:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(10,9,8,.92))}
+.planet-intel-visual img{width:100%;height:100%;min-height:290px;position:absolute;inset:0;object-fit:cover;filter:saturate(.72)}
+.planet-intel-visual>div{position:absolute;z-index:1;left:16px;right:14px;bottom:15px;display:grid;gap:7px}
+.planet-intel-visual span,.planet-intel-visual small,.planet-facts span,.planet-evidence span{color:#c5a477;font:8px 'IBM Plex Mono',monospace;letter-spacing:.14em}
+.planet-intel-visual strong{color:#f0dfc5;font:clamp(18px,2vw,25px) 'Dune Rise','Cinzel',serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.planet-intel-visual small{color:#b9ad9c;font-size:8px}
+.planet-intel-copy{display:grid;align-content:start;gap:13px}
+.planet-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.planet-facts>div,.planet-evidence>div{padding:12px;border:1px solid rgba(205,169,115,.17);background:rgba(10,9,8,.3)}
+.planet-facts>div:last-child{grid-column:1/-1}
+.planet-facts p,.planet-evidence p{margin:7px 0 0;color:#c2b6a4;font-size:11px;line-height:1.7}
+.planet-evidence{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.planet-evidence>div{background:rgba(111,80,44,.09)}
+.planet-open{justify-self:start}
+@media(max-width:700px){
+ .planet-explorer{padding:14px 11px}
+ .planet-explorer-head{align-items:start;flex-direction:column;gap:8px}
+ .planet-selector{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .planet-tab:last-child{grid-column:1/-1}
+ .planet-intel{grid-template-columns:1fr;gap:12px}
+ .planet-intel-visual{min-height:210px}
+ .planet-intel-visual img{min-height:210px}
+ .planet-facts,.planet-evidence{grid-template-columns:1fr}
+ .planet-facts>div:last-child{grid-column:auto}
+ .planet-open{width:100%}
+}
