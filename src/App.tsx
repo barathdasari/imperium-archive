@@ -78,6 +78,76 @@ const archive: Record<Area, { kicker: string; title: string; description: string
   ]}
 }
 
+
+type RelationshipKind = 'KINSHIP' | 'ALLEGIANCE' | 'AFFILIATION' | 'OPPOSITION' | 'ALLIANCE' | 'MENTORSHIP' | 'POLITICAL INFLUENCE' | 'MARRIAGE / POLITICAL PACT'
+type Relationship = { name: string; kind: RelationshipKind; context: string }
+const relationshipEdges: Record<string, Relationship[]> = {
+  'Paul Atreides': [
+    { name: 'Lady Jessica', kind: 'KINSHIP', context: 'Mother and son' }, { name: 'Duke Leto Atreides', kind: 'KINSHIP', context: 'Father and son' },
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Heir of the House' }, { name: 'Chani', kind: 'ALLIANCE', context: 'Personal bond and Fremen partnership' },
+    { name: 'Stilgar', kind: 'MENTORSHIP', context: 'Guides Paul in Fremen life' }, { name: 'Fremen', kind: 'AFFILIATION', context: 'Joins the Fremen community' },
+    { name: 'Feyd-Rautha Harkonnen', kind: 'OPPOSITION', context: 'Final political and personal adversary' }
+  ],
+  'Lady Jessica': [
+    { name: 'Paul Atreides', kind: 'KINSHIP', context: 'Mother and son' }, { name: 'Duke Leto Atreides', kind: 'KINSHIP', context: 'Partner and father of Paul' },
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Member of the Atreides household' }, { name: 'Bene Gesserit', kind: 'AFFILIATION', context: 'Trained member of the Sisterhood' },
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Becomes part of the Fremen community' }, { name: 'Reverend Mother Mohiam', kind: 'POLITICAL INFLUENCE', context: 'Bene Gesserit authority over Jessica' }
+  ],
+  'Duke Leto Atreides': [
+    { name: 'Paul Atreides', kind: 'KINSHIP', context: 'Father and son' }, { name: 'Lady Jessica', kind: 'KINSHIP', context: 'Partner and mother of Paul' },
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Duke and head of the House' }, { name: 'House Harkonnen', kind: 'OPPOSITION', context: 'Rival House in the Arrakis conflict' },
+    { name: 'Gurney Halleck', kind: 'ALLEGIANCE', context: 'Trusted Atreides officer' }, { name: 'Duncan Idaho', kind: 'ALLEGIANCE', context: 'Trusted Atreides swordmaster' }
+  ],
+  'Chani': [
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Fremen fighter and community member' }, { name: 'Paul Atreides', kind: 'ALLIANCE', context: 'Personal bond complicated by political disagreement' },
+    { name: 'Stilgar', kind: 'AFFILIATION', context: 'Fremen leader within her community' }, { name: 'Arrakis', kind: 'AFFILIATION', context: 'Native world and political homeland' }
+  ],
+  'Stilgar': [
+    { name: 'Fremen', kind: 'ALLEGIANCE', context: 'Naib and community leader' }, { name: 'Paul Atreides', kind: 'MENTORSHIP', context: 'Guides Paul in Fremen customs and survival' },
+    { name: 'Chani', kind: 'AFFILIATION', context: 'Fellow Fremen' }, { name: 'Arrakis', kind: 'AFFILIATION', context: 'Fremen homeland' }
+  ],
+  'Feyd-Rautha Harkonnen': [
+    { name: 'Baron Vladimir Harkonnen', kind: 'KINSHIP', context: 'Nephew and designated successor' }, { name: 'House Harkonnen', kind: 'ALLEGIANCE', context: 'Harkonnen heir' },
+    { name: 'Paul Atreides', kind: 'OPPOSITION', context: 'Confrontation at the imperial climax' }, { name: 'Emperor Shaddam IV', kind: 'POLITICAL INFLUENCE', context: 'Drawn into the succession and imperial struggle' }
+  ],
+  'Baron Vladimir Harkonnen': [
+    { name: 'Feyd-Rautha Harkonnen', kind: 'KINSHIP', context: 'Uncle and intended successor' }, { name: 'House Harkonnen', kind: 'ALLEGIANCE', context: 'Baron and head of the House' },
+    { name: 'House Atreides', kind: 'OPPOSITION', context: 'Architect of the attack on the Atreides' }, { name: 'Glossu Rabban', kind: 'KINSHIP', context: 'Uncle and nephew' }
+  ],
+  'Emperor Shaddam IV': [
+    { name: 'Princess Irulan', kind: 'KINSHIP', context: 'Father and daughter' }, { name: 'House Corrino', kind: 'ALLEGIANCE', context: 'Emperor of the House' },
+    { name: 'Sardaukar', kind: 'ALLEGIANCE', context: 'Commands the imperial military force' }, { name: 'House Atreides', kind: 'OPPOSITION', context: 'Secretly enables the attack on the House' },
+    { name: 'Reverend Mother Mohiam', kind: 'POLITICAL INFLUENCE', context: 'Bene Gesserit access to the imperial court' }
+  ],
+  'Princess Irulan': [
+    { name: 'Emperor Shaddam IV', kind: 'KINSHIP', context: 'Daughter of the Emperor' }, { name: 'House Corrino', kind: 'ALLEGIANCE', context: 'Imperial daughter' },
+    { name: 'Paul Atreides', kind: 'MARRIAGE / POLITICAL PACT', context: 'Marriage proposed at the end of Part Two' }
+  ],
+  'Gurney Halleck': [
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Loyal Atreides warrior' }, { name: 'Duke Leto Atreides', kind: 'ALLEGIANCE', context: 'Serves the Duke' },
+    { name: 'Paul Atreides', kind: 'MENTORSHIP', context: 'Weapons instructor and trusted ally' }
+  ],
+  'Duncan Idaho': [
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Atreides swordmaster' }, { name: 'Duke Leto Atreides', kind: 'ALLEGIANCE', context: 'Serves the Duke' },
+    { name: 'Paul Atreides', kind: 'ALLIANCE', context: 'Trusted friend and protector' }, { name: 'Fremen', kind: 'ALLIANCE', context: 'Sent to establish contact with the Fremen' }
+  ],
+  'Reverend Mother Mohiam': [
+    { name: 'Bene Gesserit', kind: 'AFFILIATION', context: 'Reverend Mother of the Sisterhood' }, { name: 'Emperor Shaddam IV', kind: 'POLITICAL INFLUENCE', context: 'Advises and pressures the imperial court' },
+    { name: 'Lady Jessica', kind: 'POLITICAL INFLUENCE', context: 'Jessica’s former Bene Gesserit superior' }, { name: 'Paul Atreides', kind: 'OPPOSITION', context: 'Tests and later opposes Paul’s ascendancy' }
+  ],
+  'Liet-Kynes': [
+    { name: 'Arrakis', kind: 'AFFILIATION', context: 'Imperial ecologist assigned to the planet' }, { name: 'Fremen', kind: 'AFFILIATION', context: 'Respected within Fremen society' },
+    { name: 'House Atreides', kind: 'ALLIANCE', context: 'Assists the Atreides during the inspection' }
+  ],
+  'Glossu Rabban': [
+    { name: 'House Harkonnen', kind: 'ALLEGIANCE', context: 'Harkonnen commander' }, { name: 'Baron Vladimir Harkonnen', kind: 'KINSHIP', context: 'Nephew of the Baron' },
+    { name: 'Fremen', kind: 'OPPOSITION', context: 'Commands violent suppression on Arrakis' }
+  ],
+  'Jamis': [
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Fremen fighter' }, { name: 'Paul Atreides', kind: 'OPPOSITION', context: 'Ritual duel after Paul enters the community' }
+  ]
+}
+
 function Dunes() {
   const geometry = useMemo(() => {
     const g = new THREE.PlaneGeometry(180, 110, 180, 120)
@@ -124,6 +194,7 @@ export default function App() {
     }
     setGlobalSearchOpen(true); setGlobalQuery(name)
   }
+  const relationships = selected ? (relationshipEdges[selected.name] ?? selected.related.map(name => ({ name, kind: 'AFFILIATION' as RelationshipKind, context: 'Editorial association; direct relationship not established here' }))) : []
   return <main className="site-shell">
     <div className="scene" aria-hidden="true">{!webglFailed && <Canvas camera={{ position: [0, 3.5, 17], fov: 48 }} dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'low-power' }} onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => setWebglFailed(true))}><Scene /></Canvas>}{webglFailed && <div className="fallback-landscape" />}</div>
     <div className="grain" aria-hidden="true" />
@@ -151,10 +222,10 @@ export default function App() {
         <div className="dossier-image"><img src={selected.image} alt={selected.imageAlt} /><span>{selected.film}</span></div>
         <div className="dossier-heading"><p className="eyebrow">{selected.type} · FILM CANON</p><h2>{selected.name}</h2><p>{selected.note}</p></div>
         <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Connected records</h3>
-        <p className="relationship-explainer">The archive links below are editorial associations for exploration. They do not all represent direct control, family ties or proven causation.</p>
-        <div className="relationship-network" aria-label={`Records associated with ${selected.name}`}>
+        <p className="relationship-explainer">Connections are typed to distinguish kinship, allegiance, affiliation, opposition and influence. Context notes describe the film-supported basis; ambiguous or indirect links are not presented as proven family or command relationships.</p>
+        <div className="relationship-network typed-network" aria-label={`Typed relationships for ${selected.name}`}>
           <div className="network-core"><span>FOCUS RECORD</span><strong>{selected.name}</strong></div>
-          <div className="network-branches">{selected.related.map((name,index) => <button className="network-node" key={name} onClick={() => openRelated(name)}><span className="network-node-index">{String(index+1).padStart(2,'0')}</span><strong>{name}</strong><span className="network-open">EXPLORE ↗</span></button>)}</div>
+          <div className="network-branches">{relationships.map((edge,index) => <button className="network-node typed-node" key={edge.name + edge.kind} onClick={() => openRelated(edge.name)}><span className="network-node-index">{String(index+1).padStart(2,'0')}</span><span className="network-edge-kind">{edge.kind}</span><strong>{edge.name}</strong><small>{edge.context}</small><span className="network-open">OPEN DOSSIER ↗</span></button>)}</div>
         </div><a className="image-credit" href={selected.source} target="_blank" rel="noreferrer">{selected.sourceLabel} ↗</a></div>
       </article> : <>
         <div className="panel-heading"><p className="eyebrow">{data?.kicker}</p><h2>{data?.title}</h2><p>{data?.description}</p></div>
