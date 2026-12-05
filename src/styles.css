@@ -467,3 +467,10 @@
 .arrakis-region-detail p{font-size:12px;line-height:1.6;color:#c4b39c;margin:8px 0 0}
 .arrakis-model-note{font-size:10px;line-height:1.6;letter-spacing:.04em;color:#8f816f;margin:14px 0 0}
 @media(max-width:700px){.arrakis-3d-explorer{padding:15px;margin:22px 0 30px}.arrakis-3d-heading{display:block}.model-status{display:inline-block;margin-top:12px}.arrakis-3d-layout{grid-template-columns:1fr}.arrakis-canvas{height:300px}.arrakis-region-panel{display:grid;grid-template-columns:1fr 1fr}.arrakis-region-panel>.eyebrow{grid-column:1/-1}.arrakis-region-detail{grid-column:1/-1;margin-top:8px}}
+
+
+.planetary-summary{gap:13px}
+.planet-summary-row{padding:10px 0;border-bottom:1px solid rgba(207,170,119,.14)}
+.planet-summary-row>span{font-size:9px;letter-spacing:.15em;color:#d0a36e}
+.planet-summary-row p{font-size:11px;line-height:1.55;color:#c4b39c;margin:6px 0 0}
+.planetary-summary .planet-open{margin-top:auto;align-self:flex-start}
