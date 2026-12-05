@@ -234,24 +234,35 @@ function ArrakisMarker({position,active,onSelect}:{position:[number,number,numbe
 }
 function ArrakisGlobe({selectedRegion,onSelect}:{selectedRegion:string;onSelect:(id:string)=>void}) {
  const geometry=useMemo(()=>{
-  const g=new THREE.SphereGeometry(2,160,112),p=g.attributes.position,colors:number[]=[]
-  const sand=new THREE.Color('#b98652'),dune=new THREE.Color('#e0b77d'),shadow=new THREE.Color('#68462f')
+  const g=new THREE.SphereGeometry(2,192,128),p=g.attributes.position,colors:number[]=[]
+  const dune=new THREE.Color('#d7ad78'),sunlit=new THREE.Color('#edc995'),sand=new THREE.Color('#aa794c'),shadow=new THREE.Color('#513b2c')
   for(let i=0;i<p.count;i++){
-   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),wave=Math.sin(x*7.4+Math.sin(z*5.2)*1.8)*Math.cos(y*8.1-z*3.3),ridge=Math.sin((x+z)*15+y*5)*0.35
-   const v=new THREE.Vector3(x,y,z).normalize().multiplyScalar(2+wave*0.025+ridge*0.012);p.setXYZ(i,v.x,v.y,v.z)
-   const tone=wave+ridge,color=tone>0.55?dune.clone().lerp(sand,Math.min(0.8,(tone-0.55)*0.8)):sand.clone().lerp(shadow,Math.max(0,(-tone-0.2)*0.5))
+   const nx=p.getX(i)/2,ny=p.getY(i)/2,nz=p.getZ(i)/2
+   const broad=Math.sin(nx*8.5+nz*3.4+Math.sin(nz*4.1)*.9)*Math.cos(ny*7.2-nz*2.8)
+   const cross=Math.sin((nx+nz*.38)*18+Math.sin(ny*4)*1.4)*.22
+   const fine=Math.sin(nx*37+nz*23+ny*9)*.055+Math.cos(nz*44-ny*31)*.035
+   const ridge=Math.pow(Math.max(0,Math.sin((nx-nz*.42)*12+Math.sin(ny*5)*.7)),3)*.22
+   const height=broad*.021+cross*.012+fine*.004+ridge*.014
+   const normal=new THREE.Vector3(nx,ny,nz).normalize()
+   const radius=2+height
+   p.setXYZ(i,normal.x*radius,normal.y*radius,normal.z*radius)
+   const tone=broad*.58+cross+fine+ridge
+   let color=tone>.48?dune.clone().lerp(sunlit,Math.min(.8,(tone-.48)*1.5)):sand.clone().lerp(shadow,Math.min(.88,Math.max(0,-tone)*.92))
+   const latitude=1-Math.abs(ny)
+   color.lerp(dune,Math.max(0,Math.sin(latitude*25+nx*5)*.045))
    colors.push(color.r,color.g,color.b)
   }
   g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g
  },[])
  return <>
-  <mesh geometry={geometry}><meshStandardMaterial vertexColors roughness={1} metalness={0}/></mesh>
-  <mesh scale={2.08}><sphereGeometry args={[1,64,64]}/><meshBasicMaterial color="#e1ad70" transparent opacity={0.055} side={THREE.BackSide}/></mesh>
+  <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial vertexColors roughness={1} metalness={0}/></mesh>
+  <mesh scale={1.035}><sphereGeometry args={[2,96,72]}/><meshBasicMaterial color="#dcae77" transparent opacity={.065} side={THREE.BackSide} depthWrite={false}/></mesh>
+  <mesh scale={1.075}><sphereGeometry args={[2,96,72]}/><meshBasicMaterial color="#e4bd8c" transparent opacity={.035} side={THREE.BackSide} depthWrite={false}/></mesh>
   {arrakisRegions.map(region=><ArrakisMarker key={region.id} position={region.position} active={selectedRegion===region.id} onSelect={()=>onSelect(region.id)}/>)}
-  <mesh rotation={[Math.PI/2.2,0,0]}><torusGeometry args={[2.32,0.006,8,180]}/><meshBasicMaterial color="#b98b5a" transparent opacity={0.38}/></mesh>
-  <ambientLight intensity={0.8}/><directionalLight position={[-4,5,5]} intensity={3.4} color="#ffe0b0"/><pointLight position={[4,-2,-4]} intensity={18} distance={16} color="#c27b3e"/>
-  <Stars radius={30} depth={20} count={900} factor={1.2} saturation={0} fade/>
-  <OrbitControls enablePan={false} minDistance={4.2} maxDistance={7.5} rotateSpeed={0.55}/>
+  <ambientLight intensity={.52}/><directionalLight position={[-4,5,5]} intensity={3.8} color="#ffe0b0"/><pointLight position={[4,-2,-4]} intensity={16} distance={16} color="#c27b3e"/>
+  <Sparkles count={110} scale={[4.5,4.5,4.5]} size={1.25} speed={.18} opacity={.32} color="#e8c18d"/>
+  <Stars radius={30} depth={20} count={700} factor={1.1} saturation={0} fade/>
+  <OrbitControls enablePan={false} minDistance={4.2} maxDistance={7.5} rotateSpeed={.48} enableDamping dampingFactor={.08}/>
  </>
 }
 
