@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { Stars } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Sparkles, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 
 type Area = 'Universe' | 'Houses' | 'Characters' | 'Chronology' | 'Codex'
@@ -53,6 +53,17 @@ function Dunes() {
   return <mesh geometry={geometry} rotation={[-Math.PI / 2.35, 0, 0]} position={[0, -5, -26]}><meshStandardMaterial color="#9b7046" roughness={1} /></mesh>
 }
 
+function CameraDrift() {
+  const camera = useThree(state => state.camera)
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    camera.position.x = Math.sin(t * 0.075) * 0.42
+    camera.position.y = 3.5 + Math.sin(t * 0.11) * 0.12
+    camera.lookAt(0, 0, -20)
+  })
+  return null
+}
+
 function Scene() {
   return <>
     <color attach="background" args={['#100f0d']} />
@@ -60,7 +71,9 @@ function Scene() {
     <ambientLight intensity={.8} />
     <directionalLight position={[-18, 18, 12]} intensity={3.1} color="#ffd7a0" />
     <pointLight position={[12, 5, -20]} intensity={90} distance={75} color="#d48a48" />
+    <CameraDrift />
     <Dunes />
+    <Sparkles count={240} scale={[82, 18, 65]} size={1.35} speed={0.12} opacity={0.38} color="#e5c18e" />
     <mesh position={[0, 10, -50]}><sphereGeometry args={[42, 48, 48]} /><meshBasicMaterial color="#c18a50" /></mesh>
     <Stars radius={90} depth={45} count={900} factor={1.4} saturation={0} fade speed={.15} />
   </>
@@ -69,7 +82,6 @@ function Scene() {
 export default function App() {
   const [active, setActive] = useState<Area | null>(null)
   const [query, setQuery] = useState('')
-  const [soundOn, setSoundOn] = useState(false)
   const [webglFailed, setWebglFailed] = useState(false)
   const selected = active ? archive[active] : null
   const entries = selected?.entries.filter(item => (item.name + ' ' + item.type + ' ' + item.note).toLowerCase().includes(query.toLowerCase())) ?? []
@@ -80,7 +92,7 @@ export default function App() {
     <header className="topbar">
       <button className="wordmark" onClick={() => { setActive(null); setQuery('') }}><span className="sigil">✳</span><span>IMPERIUM <i>ARCHIVE</i></span></button>
       <nav className="desktop-nav" aria-label="Archive sections">{areas.map(item => <button className={active === item ? 'nav-active' : ''} key={item} onClick={() => { setActive(item); setQuery('') }}>{item}</button>)}</nav>
-      <button className="sound-toggle" onClick={() => setSoundOn(v => !v)} aria-pressed={soundOn}><span className={'sound-dot '+(soundOn?'active':'')} /> SOUND {soundOn?'ON':'OFF'}</button>
+      <span className="sound-toggle"><span className="sound-dot" /> SOUND SYSTEM IN DEVELOPMENT</span>
     </header>
 
     {!active ? <section className="hero" id="home">
