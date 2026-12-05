@@ -52,6 +52,11 @@ const archive: Record<Area, { kicker: string; title: string; description: string
     make('Reverend Mother Mohiam','CHARACTER','A senior Bene Gesserit who tests Paul and advises the Emperor.',sisterhood,'Mohiam represents the authority and discipline of the Bene Gesserit. Her interactions with Paul and the imperial household show how the sisterhood works through both personal tests and high-level political influence.','Her test of Paul and later imperial conversations are depicted in both films.','Dune (2021) · Dune: Part Two (2024)',['Bene Gesserit','Paul Atreides','Lady Jessica','House Corrino']),
     make('Glossu Rabban','CHARACTER','A Harkonnen commander tasked with enforcing control of Arrakis.',rabban,'Rabban is used by the Baron as an instrument of brutal occupation. His approach to rule contrasts with the political calculation around Feyd-Rautha and exposes the limits of coercion as a strategy for controlling the desert.','Depicted as the Harkonnen enforcer on Arrakis in both films.','Dune (2021) · Dune: Part Two (2024)',['House Harkonnen','Baron Vladimir Harkonnen','Feyd-Rautha','Arrakis']),
     make('Jamis','CHARACTER','A Fremen whose encounter with Paul marks a turning point.',jamis,'Jamis’s challenge forces Paul to confront the consequences of entering Fremen society. The encounter is not simply a test of skill: it establishes the seriousness of Fremen custom and the cost of survival within a community.','His challenge and its aftermath are depicted in Dune (2021).','Dune (2021)',['Paul Atreides','Fremen','Stilgar','Chani'])
+,
+    make('Thufir Hawat','MENTAT · ATREIDES','The Atreides Mentat and one of Duke Leto’s senior advisers.',unpictured('THUFIR HAWAT'),'Thufir Hawat serves House Atreides as a strategic adviser whose analytical skill is central to the household’s planning. The film places him among the people trying to understand the danger surrounding the transfer to Arrakis. His later fate is not shown in the released films covered here.','Appears in Dune (2021) as an Atreides adviser and Mentat. The dossier does not extend his story beyond the film material.','Dune (2021)',['House Atreides','Duke Leto Atreides','Paul Atreides','Mentats']),
+    make('Piter de Vries','MENTAT · HARKONNEN','The twisted Mentat who serves Baron Harkonnen.',unpictured('PITER DE VRIES'),'Piter de Vries is the Harkonnen counterpart to the Atreides’ Thufir Hawat: a Mentat whose intelligence is directed toward manipulation and the Baron’s plans. His presence makes clear that specialised analysis is not inherently ethical; its purpose depends on the power that commands it.','Appears in Dune (2021) as the Baron’s Mentat and participates in the Harkonnen plan against House Atreides.','Dune (2021)',['House Harkonnen','Baron Vladimir Harkonnen','Mentats','Thufir Hawat']),
+    make('Dr. Wellington Yueh','SUK DOCTOR','The Atreides physician whose betrayal enables the Harkonnen attack.',unpictured('DR WELLINGTON YUEH'),'Yueh is trusted within the Atreides household as its Suk doctor. His actions become a decisive vulnerability in the defence of Arrakeen. The film frames his betrayal through coercion and personal loss, without making the consequences any less catastrophic for the household.','His medical role, conditioning and betrayal are depicted in Dune (2021).','Dune (2021)',['House Atreides','Duke Leto Atreides','Baron Vladimir Harkonnen','Fall of House Atreides']),
+    make('Shadout Mapes','FREMEN HOUSEKEEPER','A Fremen woman serving within the Atreides residence on Arrakis.',unpictured('SHADOUT MAPES'),'Mapes is an early point of contact between the Atreides household and Fremen culture. Her encounter with Jessica is shaped by ritual, coded language and the expectations attached to the prophecy. The scene demonstrates how political and religious meanings are already present in ordinary interactions on Arrakis.','Appears in Dune (2021) during Jessica’s encounter with the household’s Fremen staff.','Dune (2021)',['Lady Jessica','Fremen','Arrakis','Bene Gesserit'])
   ]},
   Chronology: { kicker: 'EVENTS & CONSEQUENCES', title: 'A chronology of change', description: 'A sequence of events depicted or explicitly referenced in the two films. No invented calendar dates are assigned.', entries: [
     make('The Atreides receive Arrakis','DUNE (2021)','The Emperor transfers stewardship of the spice planet to House Atreides.',atreides,'The transfer is presented as an honour, but Leto recognises the danger of inheriting a volatile fief after the Harkonnens. The political context makes the appointment suspicious from the outset.','Explicitly depicted in the opening act of Dune (2021).','Dune (2021)',['House Atreides','House Harkonnen','Arrakis']),
@@ -138,6 +143,19 @@ const relationshipEdges: Record<string, Relationship[]> = {
   ],
   'Jamis': [
     { name: 'Fremen', kind: 'AFFILIATION', context: 'Fremen fighter' }, { name: 'Paul Atreides', kind: 'OPPOSITION', context: 'Ritual duel after Paul enters the community' }
+  ]
+,
+  'Thufir Hawat': [
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Mentat and senior adviser to the House' }, { name: 'Duke Leto Atreides', kind: 'ALLEGIANCE', context: 'Serves as the Duke’s strategic adviser' }, { name: 'Mentats', kind: 'AFFILIATION', context: 'Trained human analyst' }
+  ],
+  'Piter de Vries': [
+    { name: 'House Harkonnen', kind: 'ALLEGIANCE', context: 'Serves the Baron as Mentat' }, { name: 'Baron Vladimir Harkonnen', kind: 'ALLEGIANCE', context: 'Strategic adviser and agent' }, { name: 'Mentats', kind: 'AFFILIATION', context: 'Trained human analyst' }, { name: 'Thufir Hawat', kind: 'OPPOSITION', context: 'Counterpart in the Atreides-Harkonnen conflict' }
+  ],
+  'Dr. Wellington Yueh': [
+    { name: 'House Atreides', kind: 'ALLEGIANCE', context: 'Suk doctor trusted by the household' }, { name: 'Duke Leto Atreides', kind: 'ALLEGIANCE', context: 'Physician to the Duke and household' }, { name: 'House Harkonnen', kind: 'OPPOSITION', context: 'His coerced betrayal enables their attack' }
+  ],
+  'Shadout Mapes': [
+    { name: 'Fremen', kind: 'AFFILIATION', context: 'Fremen woman living within the Arrakeen household' }, { name: 'Lady Jessica', kind: 'ASSOCIATION', context: 'Encounter shaped by Fremen prophecy and ritual' }
   ]
 }
 
