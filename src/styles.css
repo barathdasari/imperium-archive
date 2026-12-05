@@ -92,3 +92,28 @@
   .desktop-nav button{flex:0 0 auto;font-size:9px}
   .archive-panel{inset:94px 0 54px}
 }
+
+
+/* Use the Dune display face consistently across every archive title tier.
+   Previously, card and portal titles were explicitly left in Cinzel. */
+.portal-title,
+.entry-card h3,
+.dossier-copy h3,
+.dossier-heading h2,
+.panel-heading h2,
+.hero h1,
+.wordmark{
+  font-family:'Dune Rise','Cinzel',serif !important;
+  font-weight:400;
+  text-transform:uppercase;
+}
+.portal-title,
+.entry-card h3,
+.dossier-copy h3{
+  letter-spacing:.055em;
+  line-height:1.35;
+}
+.dossier-heading h2,
+.panel-heading h2{
+  letter-spacing:.075em;
+}
