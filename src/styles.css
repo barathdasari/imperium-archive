@@ -64,3 +64,31 @@
   .hero h1{font-size:clamp(34px,9.2vw,60px);letter-spacing:.065em}
   .wordmark{font-size:10px}
 }
+
+
+/* Keep archive navigation usable on narrow screens. */
+@media(max-width:700px){
+  .topbar{
+    height:94px;
+    padding:8px 6%;
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:30px 34px;
+    align-content:center;
+    gap:5px;
+  }
+  .wordmark{justify-self:center}
+  .sound-toggle{display:none}
+  .desktop-nav{
+    display:flex;
+    width:100%;
+    overflow-x:auto;
+    justify-content:flex-start;
+    gap:22px;
+    padding:5px 0 7px;
+    scrollbar-width:none;
+  }
+  .desktop-nav::-webkit-scrollbar{display:none}
+  .desktop-nav button{flex:0 0 auto;font-size:9px}
+  .archive-panel{inset:94px 0 54px}
+}
