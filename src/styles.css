@@ -267,3 +267,12 @@
 .network-node strong{font:11px 'IBM Plex Mono',monospace;letter-spacing:.04em;font-weight:500}
 .network-open{font-size:7px;color:#8f806b}
 @media(max-width:700px){.relationship-network{padding:16px 11px}.network-branches{grid-template-columns:1fr}.network-node{min-height:54px}.network-node:before{left:18px}.network-core{margin-bottom:23px}}
+
+/* Typed relationship graph */
+.typed-network .network-branches{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.typed-node{grid-template-columns:24px 1fr;align-content:start;min-height:94px}
+.typed-node .network-edge-kind{grid-column:2;color:#c5a477;font:8px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.typed-node strong{grid-column:2;font-size:12px}
+.typed-node small{grid-column:2;color:#a99b87;font:10px 'DM Sans',sans-serif;line-height:1.5}
+.typed-node .network-open{grid-column:2;margin-top:3px}
+@media(max-width:700px){.typed-network .network-branches{grid-template-columns:1fr}.typed-node{min-height:88px}}
