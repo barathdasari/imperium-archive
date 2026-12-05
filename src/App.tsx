@@ -143,7 +143,12 @@ export default function App() {
         <button className="back-button" onClick={() => setSelected(null)}>← BACK TO {active.toUpperCase()}</button>
         <div className="dossier-image"><img src={selected.image} alt={selected.imageAlt} /><span>{selected.film}</span></div>
         <div className="dossier-heading"><p className="eyebrow">{selected.type} · FILM CANON</p><h2>{selected.name}</h2><p>{selected.note}</p></div>
-        <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Related records</h3><div className="related-links">{selected.related.map(name => <button key={name} onClick={() => openRelated(name)}>{name} ↗</button>)}</div><a className="image-credit" href={selected.source} target="_blank" rel="noreferrer">{selected.sourceLabel} ↗</a></div>
+        <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Connected records</h3>
+        <p className="relationship-explainer">The archive links below are editorial associations for exploration. They do not all represent direct control, family ties or proven causation.</p>
+        <div className="relationship-network" aria-label={`Records associated with ${selected.name}`}>
+          <div className="network-core"><span>FOCUS RECORD</span><strong>{selected.name}</strong></div>
+          <div className="network-branches">{selected.related.map((name,index) => <button className="network-node" key={name} onClick={() => openRelated(name)}><span className="network-node-index">{String(index+1).padStart(2,'0')}</span><strong>{name}</strong><span className="network-open">EXPLORE ↗</span></button>)}</div>
+        </div><a className="image-credit" href={selected.source} target="_blank" rel="noreferrer">{selected.sourceLabel} ↗</a></div>
       </article> : <>
         <div className="panel-heading"><p className="eyebrow">{data?.kicker}</p><h2>{data?.title}</h2><p>{data?.description}</p></div>
         <div className="archive-tools"><button className="back-button" onClick={() => { setActive(null); setQuery(''); setTypeFilter('ALL RECORDS') }}>← RETURN TO ARRIVAL</button><input aria-label="Search this section" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search this section..." /></div>
