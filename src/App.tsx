@@ -104,23 +104,25 @@ export default function App() {
   const [webglFailed, setWebglFailed] = useState(false)
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false)
   const [globalQuery, setGlobalQuery] = useState('')
+  const [typeFilter, setTypeFilter] = useState('ALL RECORDS')
   const data = active ? archive[active] : null
   const globalMatches = globalQuery.trim().length > 0
     ? areas.flatMap(section => archive[section].entries
       .filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail + ' ' + item.related.join(' ')).toLowerCase().includes(globalQuery.toLowerCase()))
       .map(item => ({ section, item }))).slice(0, 8)
     : []
-  const entries = data?.entries.filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())) ?? []
+  const availableTypes = data ? ['ALL RECORDS', ...Array.from(new Set(data.entries.map(item => item.type))).sort()] : ['ALL RECORDS']
+  const entries = data?.entries.filter(item => (typeFilter === 'ALL RECORDS' || item.type === typeFilter) && (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())) ?? []
   const openRelated = (name: string) => {
     for (const section of areas) { const found = archive[section].entries.find(entry => entry.name.toLowerCase() === name.toLowerCase()); if (found) { setActive(section); setQuery(''); setSelected(found); return } }
-    setQuery(name)
+    setGlobalSearchOpen(true); setGlobalQuery(name)
   }
   return <main className="site-shell">
     <div className="scene" aria-hidden="true">{!webglFailed && <Canvas camera={{ position: [0, 3.5, 17], fov: 48 }} dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'low-power' }} onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => setWebglFailed(true))}><Scene /></Canvas>}{webglFailed && <div className="fallback-landscape" />}</div>
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <button className="wordmark" onClick={() => { setActive(null); setSelected(null); setQuery('') }}><span className="sigil">✳</span><span>IMPERIUM <i>ARCHIVE</i></span></button>
-      <nav className="desktop-nav" aria-label="Archive sections">{areas.map(item => <button className={active === item ? 'nav-active' : ''} key={item} onClick={() => { setActive(item); setSelected(null); setQuery(''); setGlobalSearchOpen(false) }}>{item}</button>)}</nav>
+      <nav className="desktop-nav" aria-label="Archive sections">{areas.map(item => <button className={active === item ? 'nav-active' : ''} key={item} onClick={() => { setActive(item); setSelected(null); setQuery(''); setTypeFilter('ALL RECORDS'); setGlobalSearchOpen(false) }}>{item}</button>)}</nav>
       <div className="header-actions">
         <button className={globalSearchOpen ? 'global-search-trigger is-open' : 'global-search-trigger'} aria-label="Search the entire archive" aria-expanded={globalSearchOpen} onClick={() => { setGlobalSearchOpen(value => !value); setGlobalQuery('') }}>⌕ <span>SEARCH</span></button>
         <span className="sound-toggle"><span className="sound-dot" /> SOUND SYSTEM IN DEVELOPMENT</span>
@@ -144,7 +146,8 @@ export default function App() {
         <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Related records</h3><div className="related-links">{selected.related.map(name => <button key={name} onClick={() => openRelated(name)}>{name} ↗</button>)}</div><a className="image-credit" href={selected.source} target="_blank" rel="noreferrer">{selected.sourceLabel} ↗</a></div>
       </article> : <>
         <div className="panel-heading"><p className="eyebrow">{data?.kicker}</p><h2>{data?.title}</h2><p>{data?.description}</p></div>
-        <div className="archive-tools"><button className="back-button" onClick={() => { setActive(null); setQuery('') }}>← RETURN TO ARRIVAL</button><input aria-label="Search this section" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search this section..." /></div>
+        <div className="archive-tools"><button className="back-button" onClick={() => { setActive(null); setQuery(''); setTypeFilter('ALL RECORDS') }}>← RETURN TO ARRIVAL</button><input aria-label="Search this section" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search this section..." /></div>
+        <div className="type-filters" aria-label="Filter records by type">{availableTypes.map(type => <button key={type} className={typeFilter === type ? 'type-filter active' : 'type-filter'} onClick={() => setTypeFilter(type)}>{type === 'ALL RECORDS' ? type : type}</button>)}</div>
         <div className="entry-grid">{entries.map((entry, i) => <button className="entry-card image-card" key={entry.name} onClick={() => setSelected(entry)}><img src={entry.image} alt={entry.imageAlt} loading="lazy" /><span className="entry-index">{String(i + 1).padStart(2, '0')} / {active?.toUpperCase()}</span><span className="entry-type">{entry.type}</span><h3>{entry.name}</h3><p>{entry.note}</p><span className="entry-status">OPEN DOSSIER ↗</span></button>)}</div>
         {entries.length === 0 && <p className="empty-state">No entries match that search.</p>}
         <p className="panel-note">FILM CONTINUITY ONLY · THIRD-PARTY FILM IMAGERY · RIGHTS REMAIN WITH RESPECTIVE OWNERS</p>
