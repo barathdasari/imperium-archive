@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Sparkles, Stars } from '@react-three/drei'
+import { OrbitControls, Sparkles, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { imageAssets, archiveGraphic } from './data/imageAssets'
 import { filmLocations } from './data/filmLocations'
@@ -220,6 +220,41 @@ function Dunes() {
   }, [])
   return <mesh geometry={geometry} rotation={[-Math.PI / 2.35, 0, 0]} position={[0, -5, -26]}><meshStandardMaterial color="#9b7046" roughness={1} /></mesh>
 }
+
+const arrakisRegions = [
+ {id:'arrakis-arrakeen',name:'Arrakeen',kind:'Imperial city',position:[0.12,0.34,0.93] as [number,number,number],note:'The principal urban and political centre shown on Arrakis.'},
+ {id:'arrakis-sietch-tabr',name:'Sietch Tabr',kind:'Fremen settlement',position:[-0.72,0.12,0.68] as [number,number,number],note:'A northern Fremen community central to Paul’s early integration.'},
+ {id:'arrakis-deep-desert',name:'Deep desert',kind:'Desert region',position:[0.76,-0.18,0.62] as [number,number,number],note:'The open desert where survival depends on Fremen knowledge and discipline.'},
+ {id:'arrakis-spice-fields',name:'Spice fields',kind:'Extraction zone',position:[0.42,0.58,0.62] as [number,number,number],note:'Spice harvesting zones and the machinery used to extract melange.'},
+ {id:'arrakis-rock-formations',name:'Rock formations',kind:'Terrain feature',position:[-0.42,-0.52,0.74] as [number,number,number],note:'Rocky terrain and sheltered routes associated with Fremen movement.'}
+]
+function ArrakisMarker({position,active,onSelect}:{position:[number,number,number];active:boolean;onSelect:()=>void}) {
+ const point=useMemo(()=>new THREE.Vector3(...position).normalize().multiplyScalar(2.035),[position])
+ return <mesh position={point} onClick={event=>{event.stopPropagation();onSelect()}}><sphereGeometry args={[active?0.085:0.055,16,16]}/><meshStandardMaterial color={active?'#fff0c5':'#d29a5c'} emissive={active?'#e7a85d':'#75431f'} emissiveIntensity={active?2.4:0.8}/></mesh>
+}
+function ArrakisGlobe({selectedRegion,onSelect}:{selectedRegion:string;onSelect:(id:string)=>void}) {
+ const geometry=useMemo(()=>{
+  const g=new THREE.SphereGeometry(2,160,112),p=g.attributes.position,colors:number[]=[]
+  const sand=new THREE.Color('#b98652'),dune=new THREE.Color('#e0b77d'),shadow=new THREE.Color('#68462f')
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),wave=Math.sin(x*7.4+Math.sin(z*5.2)*1.8)*Math.cos(y*8.1-z*3.3),ridge=Math.sin((x+z)*15+y*5)*0.35
+   const v=new THREE.Vector3(x,y,z).normalize().multiplyScalar(2+wave*0.025+ridge*0.012);p.setXYZ(i,v.x,v.y,v.z)
+   const tone=wave+ridge,color=tone>0.55?dune.clone().lerp(sand,Math.min(0.8,(tone-0.55)*0.8)):sand.clone().lerp(shadow,Math.max(0,(-tone-0.2)*0.5))
+   colors.push(color.r,color.g,color.b)
+  }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g
+ },[])
+ return <>
+  <mesh geometry={geometry}><meshStandardMaterial vertexColors roughness={1} metalness={0}/></mesh>
+  <mesh scale={2.08}><sphereGeometry args={[1,64,64]}/><meshBasicMaterial color="#e1ad70" transparent opacity={0.055} side={THREE.BackSide}/></mesh>
+  {arrakisRegions.map(region=><ArrakisMarker key={region.id} position={region.position} active={selectedRegion===region.id} onSelect={()=>onSelect(region.id)}/>)}
+  <mesh rotation={[Math.PI/2.2,0,0]}><torusGeometry args={[2.32,0.006,8,180]}/><meshBasicMaterial color="#b98b5a" transparent opacity={0.38}/></mesh>
+  <ambientLight intensity={0.8}/><directionalLight position={[-4,5,5]} intensity={3.4} color="#ffe0b0"/><pointLight position={[4,-2,-4]} intensity={18} distance={16} color="#c27b3e"/>
+  <Stars radius={30} depth={20} count={900} factor={1.2} saturation={0} fade/>
+  <OrbitControls enablePan={false} minDistance={4.2} maxDistance={7.5} rotateSpeed={0.55}/>
+ </>
+}
+
 function CameraDrift() {
   const camera = useThree(state => state.camera)
   useFrame(({ clock }) => { const t = clock.elapsedTime; camera.position.x = Math.sin(t * .075) * .42; camera.position.y = 3.5 + Math.sin(t * .11) * .12; camera.lookAt(0, 0, -20) })
@@ -308,7 +343,13 @@ export default function App() {
             </div>
           </div> })()}
         </section>}
-        {active === 'Universe' && <section className="film-location-index" aria-label="Film-based location index">
+        {active === 'Universe' && planetFocus === 'Arrakis' && <section className="arrakis-3d-explorer" aria-label="Interactive three-dimensional Arrakis globe">
+ <div className="arrakis-3d-heading"><div><span className="eyebrow">PLANETARY SURFACE MODEL · INTERACTIVE</span><h3>Arrakis, in three dimensions</h3><p>Drag to rotate · Scroll or pinch to zoom · Select a marker to inspect a film-indexed region.</p></div><span className="model-status">SCHEMATIC MODEL</span></div>
+ <div className="arrakis-3d-layout"><div className="arrakis-canvas"><Canvas camera={{position:[0,0,6.4],fov:42}} dpr={[1,1.5]} gl={{antialias:true,powerPreference:'low-power'}}><ArrakisGlobe selectedRegion={locationFocus ?? 'arrakis-arrakeen'} onSelect={setLocationFocus}/></Canvas><span className="globe-caption">ARRAKIS · PROCEDURAL TERRAIN</span></div>
+ <div className="arrakis-region-panel"><span className="eyebrow">REGION INDEX</span>{arrakisRegions.map((region,index)=><button key={region.id} className={locationFocus===region.id?'arrakis-region active':'arrakis-region'} onClick={()=>setLocationFocus(region.id)}><span>{String(index+1).padStart(2,'0')}</span><strong>{region.name}</strong><small>{region.kind}</small></button>)}{(()=>{const region=arrakisRegions.find(item=>item.id===locationFocus);return region?<div className="arrakis-region-detail"><span>{region.kind.toUpperCase()}</span><p>{region.note}</p></div>:null})()}</div></div>
+ <p className="arrakis-model-note">GEOGRAPHIC LIMITATION: this is an illustrative, rotatable terrain model. Marker positions are schematic and are not canonical coordinates, measured distances or a complete map from the films.</p>
+</section>}
+{active === 'Universe' && <section className="film-location-index" aria-label="Film-based location index">
           <div className="location-index-head"><div><span className="eyebrow">SCENE-LEVEL EVIDENCE INDEX</span><h3>Places on the film record</h3><p>Locations are grouped by world. Select a record to see the film sequence and the limits of what can be mapped.</p></div><span>{filmLocations.filter(item => item.world === planetFocus).length.toString().padStart(2,'0')} RECORDS · {planetFocus.toUpperCase()}</span></div>
           <div className="location-list">
             {filmLocations.filter(item => item.world === planetFocus).map(item => <button key={item.id} className={locationFocus === item.id ? 'location-row active' : 'location-row'} onClick={() => setLocationFocus(item.id)}>
