@@ -79,7 +79,7 @@ const archive: Record<Area, { kicker: string; title: string; description: string
 }
 
 
-type RelationshipKind = 'KINSHIP' | 'ALLEGIANCE' | 'AFFILIATION' | 'OPPOSITION' | 'ALLIANCE' | 'MENTORSHIP' | 'POLITICAL INFLUENCE' | 'MARRIAGE / POLITICAL PACT'
+type RelationshipKind = 'KINSHIP' | 'ALLEGIANCE' | 'AFFILIATION' | 'OPPOSITION' | 'ALLIANCE' | 'MENTORSHIP' | 'POLITICAL INFLUENCE' | 'MARRIAGE / POLITICAL PACT' | 'ASSOCIATION'
 type Relationship = { name: string; kind: RelationshipKind; context: string }
 const relationshipEdges: Record<string, Relationship[]> = {
   'Paul Atreides': [
@@ -194,7 +194,7 @@ export default function App() {
     }
     setGlobalSearchOpen(true); setGlobalQuery(name)
   }
-  const relationships = selected ? (relationshipEdges[selected.name] ?? selected.related.map(name => ({ name, kind: 'AFFILIATION' as RelationshipKind, context: 'Editorial association; direct relationship not established here' }))) : []
+  const relationships = selected ? (relationshipEdges[selected.name] ?? selected.related.map(name => ({ name, kind: 'ASSOCIATION' as RelationshipKind, context: 'Editorial association; a more specific relationship is not established here' }))) : []
   return <main className="site-shell">
     <div className="scene" aria-hidden="true">{!webglFailed && <Canvas camera={{ position: [0, 3.5, 17], fov: 48 }} dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'low-power' }} onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => setWebglFailed(true))}><Scene /></Canvas>}{webglFailed && <div className="fallback-landscape" />}</div>
     <div className="grain" aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function App() {
         <div className="dossier-image"><img src={selected.image} alt={selected.imageAlt} /><span>{selected.film}</span></div>
         <div className="dossier-heading"><p className="eyebrow">{selected.type} · FILM CANON</p><h2>{selected.name}</h2><p>{selected.note}</p></div>
         <div className="dossier-copy"><h3>Overview</h3><p>{selected.detail}</p><h3>Evidence & scope</h3><p>{selected.evidence}</p><h3>Film appearances</h3><p>{selected.film}</p><h3>Connected records</h3>
-        <p className="relationship-explainer">Connections are typed to distinguish kinship, allegiance, affiliation, opposition and influence. Context notes describe the film-supported basis; ambiguous or indirect links are not presented as proven family or command relationships.</p>
+        <p className="relationship-explainer">Connections are typed to distinguish kinship, allegiance, affiliation, opposition and influence. Records without a sufficiently specific typed edge remain labelled as associations. Context notes describe the film-supported basis; ambiguous or indirect links are not presented as proven family or command relationships.</p>
         <div className="relationship-network typed-network" aria-label={`Typed relationships for ${selected.name}`}>
           <div className="network-core"><span>FOCUS RECORD</span><strong>{selected.name}</strong></div>
           <div className="network-branches">{relationships.map((edge,index) => <button className="network-node typed-node" key={edge.name + edge.kind} onClick={() => openRelated(edge.name)}><span className="network-node-index">{String(index+1).padStart(2,'0')}</span><span className="network-edge-kind">{edge.kind}</span><strong>{edge.name}</strong><small>{edge.context}</small><span className="network-open">OPEN DOSSIER ↗</span></button>)}</div>
