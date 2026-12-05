@@ -117,3 +117,87 @@
 .panel-heading h2{
   letter-spacing:.075em;
 }
+
+
+/* Visual pass: align the mobile archive shell with the supplied reference. */
+.topbar{
+  background:linear-gradient(180deg,rgba(27,23,18,.94),rgba(104,75,43,.78));
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(220,188,142,.28);
+}
+.wordmark{
+  font-family:'Dune Rise','Cinzel',serif !important;
+  font-size:clamp(11px,1.15vw,14px);
+  letter-spacing:.11em;
+  white-space:nowrap;
+}
+.wordmark .sigil{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border:1px solid rgba(205,169,115,.68);
+  color:#e0bd83;
+  font:16px 'IBM Plex Mono',monospace;
+  line-height:1;
+}
+.desktop-nav button{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.entry-card h3,
+.dossier-heading h2,
+.panel-heading h2,
+.dossier-copy h3,
+.portal-title{
+  font-family:'Dune Rise','Cinzel',serif !important;
+  font-weight:400;
+  text-transform:uppercase;
+}
+.entry-card h3{
+  font-size:clamp(17px,1.6vw,22px);
+  letter-spacing:.035em;
+  line-height:1.45;
+}
+.dossier-copy h3{
+  font-size:17px;
+  letter-spacing:.06em;
+}
+.entry-card>img{
+  background:#252019;
+}
+.image-card>img{
+  object-position:center 38%;
+}
+.dossier-image img{
+  object-position:center 42%;
+}
+@media(max-width:700px){
+  .topbar{
+    height:112px;
+    grid-template-rows:35px 35px;
+    gap:7px;
+    padding:10px 6% 7px;
+    background:linear-gradient(180deg,rgba(28,24,19,.97),rgba(116,83,48,.88));
+  }
+  .wordmark{font-size:11px;gap:10px}
+  .wordmark .sigil{width:25px;height:25px;font-size:15px}
+  .desktop-nav{
+    justify-content:flex-start;
+    gap:25px;
+    padding:5px 2px 8px;
+    scroll-padding-inline:12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .desktop-nav button{
+    font-size:9px;
+    letter-spacing:.14em;
+  }
+  .archive-panel{inset:112px 0 54px}
+  .image-card{min-height:285px}
+  .image-card>img{height:190px}
+  .image-card h3{font-size:20px}
+  .panel-heading h2{font-size:clamp(25px,7vw,32px)}
+}
