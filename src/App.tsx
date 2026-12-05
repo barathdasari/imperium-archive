@@ -12,7 +12,6 @@ const harvester = 'https://hd-report.com/wp-content/uploads/2022/01/Dune-2021-ha
 const group = 'https://sffgazette.com/images/articles/banners/dune-part-two---paul-atreides-rides-a-massive-sandworm-in-stunning-extended-clip-ab7687.jpg'
 const duel = 'https://m.media-amazon.com/images/M/MV5BZGY2NmRmOWYtN2YzNi00MDU5LTk0OGItYTY5NDdmMGRhMmJmXkEyXkFqcGc%40._V1_FMjpg_UX2160_.jpg'
 const couple = 'https://images.unian.net/photos/2024_02/thumb_files/1200_0_1709135828-9410.jpg'
-const cast = 'https://hips.hearstapps.com/hmg-prod/images/dune-movie-review-1634849215.jpg?crop=0.502xw%3A1.00xh%3B0.250xw%2C0&resize=1200%3A*'
 const caladan = 'https://images.prismic.io/true-north/84ed0069-31a6-4f80-9e5d-b079ed2498f1_dune-hero-image.jpg?auto=compress%2Cformat'
 const giedi = 'https://cdn.kpbs.org/dims4/default/30f5585/2147483647/strip/true/crop/3507x2160%2B172%2B0/resize/1760x1084%21/quality/90/?url=http%3A%2F%2Fkpbs-brightspot.s3.us-west-2.amazonaws.com%2F5c%2F06%2Fb6d2d771455abe58c1ed9c74bdcd%2Frev-1-dun2-t3-0035r-high-res-jpeg.jpeg'
 const imperial = 'https://storage.ghost.io/c/23/9d/239db059-1afb-46e0-b528-f9b9d95bf28c/content/images/size/w2000/2026/01/1226-Dune-Shaddam-Walken-on-throne.jpg'
