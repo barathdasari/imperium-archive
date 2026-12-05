@@ -276,3 +276,42 @@
 .typed-node small{grid-column:2;color:#a99b87;font:10px 'DM Sans',sans-serif;line-height:1.5}
 .typed-node .network-open{grid-column:2;margin-top:3px}
 @media(max-width:700px){.typed-network .network-branches{grid-template-columns:1fr}.typed-node{min-height:88px}}
+
+
+/* Mobile correction pass: reserve real space for the header and footer.
+   The archive panel owns its scroll; fixed chrome must never cover its content. */
+@media(max-width:700px){
+  .archive-panel{
+    top:112px;
+    bottom:82px;
+    padding:26px 6vw 30px;
+    scroll-padding-top:20px;
+    scroll-padding-bottom:30px;
+    overscroll-behavior:contain;
+  }
+  .panel-heading{margin:0 auto 28px;padding-top:4px}
+  .panel-heading h2{line-height:1.38;overflow-wrap:anywhere}
+  .bottom-bar{
+    height:70px;
+    min-height:70px;
+    padding:10px 5%;
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-rows:auto auto;
+    align-content:center;
+    gap:6px 12px;
+    font-size:7px;
+    line-height:1.5;
+    letter-spacing:.09em;
+    background:linear-gradient(180deg,rgba(30,25,19,.98),rgba(14,13,11,.99));
+    border-top:1px solid rgba(221,193,153,.28);
+  }
+  .bottom-bar>div:first-child{grid-column:1;grid-row:1}
+  .bottom-bar .coordinates{display:none}
+  .bottom-bar .edition{grid-column:1/-1;grid-row:2;margin:0;white-space:normal}
+  .image-card{scroll-margin-top:18px}
+  .dossier{padding-bottom:18px}
+}
+@media(min-width:701px){
+  .archive-panel{padding-bottom:56px}
+}
