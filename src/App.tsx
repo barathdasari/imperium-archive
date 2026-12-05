@@ -2,37 +2,13 @@ import { useMemo, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Sparkles, Stars } from '@react-three/drei'
 import * as THREE from 'three'
+import { imageAssets, archiveGraphic } from './data/imageAssets'
 
 type Area = 'Universe' | 'Imperium' | 'Houses' | 'Characters' | 'Chronology' | 'Codex'
 type Entry = { name: string; type: string; note: string; image: string; imageAlt: string; source: string; sourceLabel: string; detail: string; evidence: string; film: string; related: string[] }
 const areas: Area[] = ['Universe', 'Imperium', 'Houses', 'Characters', 'Chronology', 'Codex']
-const worm = 'https://i.blogs.es/4adfa1/dune-gusanos/1200_900.jpeg'
-const thopter = 'https://imgix.bustle.com/uploads/image/2022/1/11/c98b86d2-752b-46bf-97bc-b79ca491bcac-thopter-dune.jpg'
-const harvester = 'https://hd-report.com/wp-content/uploads/2022/01/Dune-2021-harvester-4k-still-scaled.jpg'
-const group = 'https://sffgazette.com/images/articles/banners/dune-part-two---paul-atreides-rides-a-massive-sandworm-in-stunning-extended-clip-ab7687.jpg'
-const duel = 'https://m.media-amazon.com/images/M/MV5BZGY2NmRmOWYtN2YzNi00MDU5LTk0OGItYTY5NDdmMGRhMmJmXkEyXkFqcGc%40._V1_FMjpg_UX2160_.jpg'
-const couple = 'https://images.unian.net/photos/2024_02/thumb_files/1200_0_1709135828-9410.jpg'
-const caladan = 'https://images.prismic.io/true-north/84ed0069-31a6-4f80-9e5d-b079ed2498f1_dune-hero-image.jpg?auto=compress%2Cformat'
-const giedi = 'https://cdn.kpbs.org/dims4/default/30f5585/2147483647/strip/true/crop/3507x2160%2B172%2B0/resize/1760x1084%21/quality/90/?url=http%3A%2F%2Fkpbs-brightspot.s3.us-west-2.amazonaws.com%2F5c%2F06%2Fb6d2d771455abe58c1ed9c74bdcd%2Frev-1-dun2-t3-0035r-high-res-jpeg.jpeg'
-const imperial = 'https://storage.ghost.io/c/23/9d/239db059-1afb-46e0-b528-f9b9d95bf28c/content/images/size/w2000/2026/01/1226-Dune-Shaddam-Walken-on-throne.jpg'
-const sardaukar = 'https://cdn.mos.cms.futurecdn.net/Xk76FzdHtFAchjp3H9Wkoi.jpg'
-const sisterhood = 'https://thefilmexperience.net/storage/2021/Dune-Rampling-incredible-costume.jpg?__SQUARESPACE_CACHEVERSION=1647912005343'
-const atreides = 'https://media.vanityfair.com/photos/5e94b114b263650008165bdb/master/w_%2Cc_limit/0520-Dune-Ebmed-02.jpg'
-const duncan = 'https://imgix.bustle.com/uploads/image/2021/6/22/c1085039-b60c-49e3-b6a7-696669043fcf-momoa-dune-trailer02_wide.jpeg?crop=faces&dpr=2&fit=crop&h=208&w=370'
-const rabban = 'https://static.kino.de/b0/27/3a/5856be1cb8b417fa65bf12656c_ZmMgODAwMDgwMDBmZmZmIDE2ODAgOTQ0A2I3NTYxODFhYjI2.jpeg'
-const jamis = 'https://de.web.img2.acsta.net/pictures/21/09/15/10/56/4501264.jpg'
-const unpictured = (label: string) => `/imperium-archive/images/archive-graphics/${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.svg`
-
-const paul = 'https://i.pinimg.com/736x/e1/bf/66/e1bf66d83ca9f11e723fe4ffdb8b32ce.jpg'
-const jessica = 'https://www.noobz.ro/wp-content/uploads/2025/03/1741035309_Scena-Bene-Gesserit-Rebecca-Ferguson-si-a-dorit-cu-disperare.jpg'
-const leto = 'https://hips.hearstapps.com/hmg-prod/images/dune-oscar-isaac-1630402764.jpeg?crop=0.419xw%3A1.00xh%3B0.380xw%2C0&resize=1200%3A%2A'
-const chani = 'https://imgix.bustle.com/uploads/image/2024/3/7/8f8af566-13fe-4e26-8a7f-c321d9727065-mv5bodkzztcxytktmmzhyi00otcyltk5ntktotnjmzgzzwjjzguwxkeyxkfqcgdeqxvymtuzmtg2odkz_v1_fmjpg_ux2160_.jpg?crop=faces&fit=crop&fm=jpg&h=1200&w=1200'
-const stilgar = 'https://elcomercio.pe/resizer/v2/2VQQNAF7QFHHZAMRSNZJ6VMIUE.jpg?auth=9d0e7936d22016216c5dfbad77a60b8ecc0e9e465f97d3563df1491faa964949&height=1200&quality=75&smart=true&width=1600'
-const feyd = 'https://hips.hearstapps.com/hmg-prod/images/austin-butler-feyd-rautha-harkonnen-dune-2-65e7089b95ffc.jpg?crop=0.630xw%3A1.00xh%3B0.205xw%2C0&resize=980%3A%2A'
-const baron = 'https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=510&q=50&w=760'
-const gurney = 'https://i0.wp.com/nerdbot.com/wp-content/uploads/2021/10/gurney.dune_.joshbrolin.jpeg?fit=1920%2C1080&ssl=1'
-const irulan = 'https://media.vogue.co.uk/photos/65dcc3c62f72372a45b52c3b/1%3A1/w_4000%2Ch_4000%2Cc_limit/DUN2-PRE-00396r.jpg'
-const liet = 'https://images4.alphacoders.com/115/1159308.jpg'
+const { shaiHulud: worm, ornithopter: thopter, spiceHarvester: harvester, paulSandworm: group, duel, paulChani: couple, caladan, giediPrime: giedi, emperor: imperial, sardaukar, beneGesserit: sisterhood, houseAtreides: atreides, duncan, rabban, jamis, paul, jessica, leto, chani, stilgar, feydRautha: feyd, baron, gurney, irulan, liet } = imageAssets
+const unpictured = (label: string) => archiveGraphic(label)
 
 
 const make = (name: string, type: string, note: string, image: string, detail: string, evidence: string, film: string, related: string[], source = image.includes('/archive-graphics/') ? '' : image === paul ? 'https://www.pinterest.com/pin/personajes--47358233574512907/' : image === jessica ? 'https://www.noobz.ro/2025/03/03/scena-bene-gesserit-rebecca-ferguson-si-a-dorit-cu-disperare-in-dune-prima-parte/' : image === leto ? 'https://www.fotogramas.es/noticias-cine/a38026266/dune-oscar-isaac-desnudo-integral/' : image === chani ? 'https://www.inverse.com/entertainment/dune-2-chani-change-religion-writer-jon-spaihts' : image === stilgar ? 'https://elcomercio.pe/mag/fama/dune-parte-2-tiene-escenas-post-creditos-duna-2-pelicula-post-credits-scene-nnda-nnlt-noticia/' : image === feyd ? 'https://www.digitalspy.com/movies/a60327802/caught-stealing-austin-butler-darren-aronofsky/' : image === baron ? 'https://www.inverse.com/entertainment/abolish-the-fat-villain-trope' : image === gurney ? 'https://nerdbot.com/2021/10/25/spoiling-dune-the-one-thing-gurney-halleck-doesnt-do/' : image === irulan ? 'https://www.vogue.co.uk/article/dune-part-two-costumes-jacqueline-west-interview' : image === liet ? 'https://wall.alphacoders.com/big.php?i=1159308' : image === sisterhood ? 'https://thefilmexperience.net/blog/2022/3/22/oscar-volley-best-costume-design-makeup-hairstyling.html' : image === atreides ? 'https://www.vanityfair.com/hollywood/2020/04/dune-first-look-timothee-chalamet-zendaya' : image === duncan ? 'https://www.inverse.com/entertainment/dune-star-wars-jason-momoa-spoilers' : image === rabban ? 'https://www.kino.de/film/dune-2021/news/dune-darum-ist-mcu-star-dave-bautista-so-stolz-auf-die-sci-fi-verfilmung/' : image === jamis ? 'https://www.filmstarts.de/personen/196990/bilder/detail/?cmediafile=21855093' : image === worm ? 'https://www.3djuegos.com/tv-series/noticias/shai-hulud-gran-protagoniza-sombra-saga-dune-sigue-siendo-autentico-misterio-para-muchos-fans' : image === thopter ? 'https://www.inverse.com/entertainment/dune-blu-ray-special-features-sandworms' : image === harvester ? 'https://hd-report.com/2022/01/13/dune-2021-4k-blu-ray-vs-streaming-4k-video-comparison/' : image === group ? 'https://sffgazette.com/sci_fi/dune/dune-part-two---paul-atreides-rides-a-massive-sandworm-in-stunning-extended-clip-a7687' : image === duel ? 'https://www.imdb.com/title/tt15239678/mediaviewer/rm2403615233/' : image === couple ? 'https://www.unian.net/lite/kino/dyuna-2-oglyad-drugoji-chastini-naukovo-nantastichnogo-shedevru-deni-vilneva-recenziya-na-film-12558033.html' : image === caladan ? 'https://www.truenorth.is/showcase/dune' : image === giedi ? 'https://www.kpbs.org/news/arts-culture/2024/03/08/dune-cinematographer-greig-fraser-sheds-light-on-his-craft' : image === imperial ? 'https://www.sciencefictionclassics.com/who-was-padishah-emperor-shaddam-iv/' : image === sardaukar ? 'https://www.space.com/dune-movie-review' : image === sisterhood ? 'https://www.patheos.com/blogs/occulturalcontext/2024/04/occulture-of-dune-part-one/' : 'https://www.esquire.com/entertainment/movies/a38023702/dune-movie-2021-review/') : Entry => ({
