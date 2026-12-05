@@ -1,0 +1,89 @@
+{
+  "policy": "Source records are not licences. Verify redistribution rights before committing third-party film stills.",
+  "assets": [
+    {
+      "file": "creatures/shai-hulud.jpg",
+      "subject": "Sandworms / Shai-Hulud",
+      "source": "https://i.blogs.es/4adfa1/dune-gusanos/1200_900.jpeg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "vehicles/ornithopter.jpg",
+      "subject": "Ornithopter",
+      "source": "https://imgix.bustle.com/uploads/image/2022/1/11/c98b86d2-752b-46bf-97bc-b79ca491bcac-thopter-dune.jpg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "events/spice-harvester.jpg",
+      "subject": "Spice harvester",
+      "source": "https://hd-report.com/wp-content/uploads/2022/01/Dune-2021-harvester-4k-still-scaled.jpg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/paul-atreides.jpg",
+      "subject": "Paul Atreides",
+      "source": "https://i.pinimg.com/736x/e1/bf/66/e1bf66d83ca9f11e723fe4ffdb8b32ce.jpg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/lady-jessica.jpg",
+      "subject": "Lady Jessica",
+      "source": "https://www.noobz.ro/wp-content/uploads/2025/03/1741035309_Scena-Bene-Gesserit-Rebecca-Ferguson-si-a-dorit-cu-disperare.jpg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/duke-leto.jpg",
+      "subject": "Duke Leto Atreides",
+      "source": "https://hips.hearstapps.com/hmg-prod/images/dune-oscar-isaac-1630402764.jpeg?crop=0.419xw%3A1.00xh%3B0.380xw%2C0&resize=1200%3A%2A",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/chani.jpg",
+      "subject": "Chani",
+      "source": "https://imgix.bustle.com/uploads/image/2024/3/7/8f8af566-13fe-4e26-8a7f-c321d9727065-mv5bodkzztcxytktmmzhyi00otcyltk5ntktotnjmzgzzwjjzguwxkeyxkfqcgdeqxvymtuzmtg2odkz_v1_fmjpg_ux2160_.jpg?crop=faces&fit=crop&fm=jpg&h=1200&w=1200",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/stilgar.jpg",
+      "subject": "Stilgar",
+      "source": "https://elcomercio.pe/resizer/v2/2VQQNAF7QFHHZAMRSNZJ6VMIUE.jpg?auth=9d0e7936d22016216c5dfbad77a60b8ecc0e9e465f97d3563df1491faa964949&height=1200&quality=75&smart=true&width=1600",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/feyd-rautha.jpg",
+      "subject": "Feyd-Rautha",
+      "source": "https://hips.hearstapps.com/hmg-prod/images/austin-butler-feyd-rautha-harkonnen-dune-2-65e7089b95ffc.jpg?crop=0.630xw%3A1.00xh%3B0.205xw%2C0&resize=980%3A%2A",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/baron-harkonnen.jpg",
+      "subject": "Baron Vladimir Harkonnen",
+      "source": "https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=510&q=50&w=760",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/gurney-halleck.jpg",
+      "subject": "Gurney Halleck",
+      "source": "https://i0.wp.com/nerdbot.com/wp-content/uploads/2021/10/gurney.dune_.joshbrolin.jpeg?fit=1920%2C1080&ssl=1",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "characters/princess-irulan.jpg",
+      "subject": "Princess Irulan",
+      "source": "https://media.vogue.co.uk/photos/65dcc3c62f72372a45b52c3b/1%3A1/w_4000%2Ch_4000%2Cc_limit/DUN2-PRE-00396r.jpg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "planets/giedi-prime.jpg",
+      "subject": "Giedi Prime arena",
+      "source": "https://cdn.kpbs.org/dims4/default/30f5585/2147483647/strip/true/crop/3507x2160%2B172%2B0/resize/1760x1084%21/quality/90/?url=http%3A%2F%2Fkpbs-brightspot.s3.us-west-2.amazonaws.com%2F5c%2F06%2Fb6d2d771455abe58c1ed9c74bdcd%2Frev-1-dun2-t3-0035r-high-res-jpeg.jpeg",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    },
+    {
+      "file": "planets/caladan.jpg",
+      "subject": "Caladan",
+      "source": "https://images.prismic.io/true-north/84ed0069-31a6-4f80-9e5d-b079ed2498f1_dune-hero-image.jpg?auto=compress%2Cformat",
+      "status": "external-source-pending-local-copy-and-rights-review"
+    }
+  ]
+}
