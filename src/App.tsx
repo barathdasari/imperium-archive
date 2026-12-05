@@ -108,13 +108,20 @@ export default function App() {
   const data = active ? archive[active] : null
   const globalMatches = globalQuery.trim().length > 0
     ? areas.flatMap(section => archive[section].entries
-      .filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail + ' ' + item.related.join(' ')).toLowerCase().includes(globalQuery.toLowerCase()))
+      .filter(item => (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail + ' ' + item.evidence + ' ' + item.film + ' ' + item.related.join(' ')).toLowerCase().includes(globalQuery.toLowerCase()))
       .map(item => ({ section, item }))).slice(0, 8)
     : []
   const availableTypes = data ? ['ALL RECORDS', ...Array.from(new Set(data.entries.map(item => item.type))).sort()] : ['ALL RECORDS']
   const entries = data?.entries.filter(item => (typeFilter === 'ALL RECORDS' || item.type === typeFilter) && (item.name + ' ' + item.type + ' ' + item.note + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())) ?? []
   const openRelated = (name: string) => {
-    for (const section of areas) { const found = archive[section].entries.find(entry => entry.name.toLowerCase() === name.toLowerCase()); if (found) { setActive(section); setQuery(''); setSelected(found); return } }
+    const all = areas.flatMap(section => archive[section].entries.map(entry => ({ section, entry })))
+    const exact = all.find(({entry}) => entry.name.toLowerCase() === name.toLowerCase())
+    const partial = all.find(({entry}) => entry.name.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(entry.name.toLowerCase()))
+    const match = exact ?? partial
+    if (match) {
+      setActive(match.section); setQuery(''); setTypeFilter('ALL RECORDS'); setSelected(match.entry)
+      return
+    }
     setGlobalSearchOpen(true); setGlobalQuery(name)
   }
   return <main className="site-shell">
