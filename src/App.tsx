@@ -14,7 +14,7 @@ const duel = 'https://m.media-amazon.com/images/M/MV5BZGY2NmRmOWYtN2YzNi00MDU5LT
 const couple = 'https://images.unian.net/photos/2024_02/thumb_files/1200_0_1709135828-9410.jpg'
 const cast = 'https://hips.hearstapps.com/hmg-prod/images/dune-movie-review-1634849215.jpg?crop=0.502xw%3A1.00xh%3B0.250xw%2C0&resize=1200%3A*'
 
-const make = (name: string, type: string, note: string, image: string, detail: string, evidence: string, film: string, related: string[], source = 'https://www.warnerbros.com/movies/dune') : Entry => ({
+const make = (name: string, type: string, note: string, image: string, detail: string, evidence: string, film: string, related: string[], source = image === worm ? 'https://www.3djuegos.com/tv-series/noticias/shai-hulud-gran-protagoniza-sombra-saga-dune-sigue-siendo-autentico-misterio-para-muchos-fans' : image === thopter ? 'https://www.vanityfair.com/hollywood/2021/12/awards-insider-dune-cinematography-shot-list' : image === harvester ? 'https://hd-report.com/2022/01/13/dune-2021-4k-blu-ray-vs-streaming-4k-video-comparison/' : image === group ? 'https://sffgazette.com/sci_fi/dune/dune-part-two---paul-atreides-rides-a-massive-sandworm-in-stunning-extended-clip-a7687' : image === duel ? 'https://www.imdb.com/title/tt15239678/mediaviewer/rm2403615233/' : image === couple ? 'https://www.unian.net/lite/kino/dyuna-2-oglyad-drugoji-chastini-naukovo-nantastichnogo-shedevru-deni-vilneva-recenziya-na-film-12558033.html' : 'https://www.esquire.com/entertainment/movies/a38023702/dune-movie-2021-review/') : Entry => ({
   name, type, note, image, imageAlt: `${name} — film still from Denis Villeneuve's Dune films`, source, sourceLabel: 'Image source / film reference',
   detail, evidence, film, related
 })
@@ -109,7 +109,7 @@ export default function App() {
         <div className="archive-tools"><button className="back-button" onClick={() => { setActive(null); setQuery('') }}>← RETURN TO ARRIVAL</button><input aria-label="Search this section" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search this section..." /></div>
         <div className="entry-grid">{entries.map((entry, i) => <button className="entry-card image-card" key={entry.name} onClick={() => setSelected(entry)}><img src={entry.image} alt={entry.imageAlt} loading="lazy" /><span className="entry-index">{String(i + 1).padStart(2, '0')} / {active?.toUpperCase()}</span><span className="entry-type">{entry.type}</span><h3>{entry.name}</h3><p>{entry.note}</p><span className="entry-status">OPEN DOSSIER ↗</span></button>)}</div>
         {entries.length === 0 && <p className="empty-state">No entries match that search.</p>}
-        <p className="panel-note">FILM CONTINUITY ONLY · EVIDENCE AND INTERPRETATION ARE KEPT DISTINCT</p>
+        <p className="panel-note">FILM CONTINUITY ONLY · THIRD-PARTY FILM IMAGERY · RIGHTS REMAIN WITH RESPECTIVE OWNERS</p>
       </>}
     </section>}
     <footer className="bottom-bar"><div><span className="status-mark" /> ARCHIVE STATUS: <b>CONTENT EXPANSION</b></div><div className="coordinates">ARRAKIS <span>·</span> THE IMPERIUM</div><div className="edition">FILM CONTINUITY <span>—</span> VOL. I</div></footer>
