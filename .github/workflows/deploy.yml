@@ -23,6 +23,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Fetch Dune Rise display font
+        run: |
+          mkdir -p public/fonts
+          curl --fail --location --retry 3 --user-agent "ImperiumArchive/1.0" "https://dl.dafont.com/dl/?f=dune_rise" -o /tmp/dune-rise.zip
+          unzip -j -o /tmp/dune-rise.zip "Dune_Rise.ttf" -d public/fonts
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
