@@ -316,3 +316,43 @@
   .archive-panel{padding-bottom:56px}
 }
 
+
+
+/* Interactive relationship atlas */
+.graph-launch{max-width:1080px;margin:0 auto 22px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(205,169,115,.3);background:linear-gradient(110deg,rgba(80,57,33,.28),rgba(18,16,13,.78))}
+.graph-launch .eyebrow{color:#c5a477;font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em}
+.graph-launch p{margin:7px 0 0;color:#b9ad9c;font-size:12px;line-height:1.6}
+.graph-launch .back-button{flex:0 0 auto}
+.global-graph{max-width:1080px;margin:0 auto 30px;padding:18px;border:1px solid rgba(205,169,115,.34);background:radial-gradient(ellipse at 50% 40%,rgba(99,70,39,.19),rgba(13,12,10,.96) 72%)}
+.graph-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#c5a477;font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.graph-controls select{min-width:190px;padding:9px 12px;border:1px solid #66533d;background:#171410;color:#e7d8c2;font:11px 'IBM Plex Mono',monospace}
+.graph-controls>span{margin-left:auto;color:#92816b}
+.relationship-svg{display:block;width:100%;max-height:500px;overflow:visible}
+.graph-edge-line{stroke:rgba(194,157,105,.45);stroke-width:1.2;stroke-dasharray:4 5}
+.graph-edge-label{fill:#9e886b;font:7px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.graph-centre{fill:#241c13;stroke:#d0aa76;stroke-width:1.5}
+.graph-centre-label{fill:#f0dfc5;font:13px 'Dune Rise','Cinzel',serif;letter-spacing:.04em}
+.graph-centre-sub{fill:#b8996c;font:7px 'IBM Plex Mono',monospace;letter-spacing:.16em}
+.graph-node{cursor:pointer;outline:none}
+.graph-node circle{fill:#c19a66;stroke:#f0d5a8;stroke-width:1.5;transition:r .2s,fill .2s}
+.graph-node:hover circle,.graph-node:focus circle{r:10;fill:#f0d5a8}
+.graph-node text{fill:#e4d5bd;font:10px 'IBM Plex Mono',monospace;pointer-events:none}
+.graph-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.graph-key button{display:grid;gap:5px;padding:10px 12px;text-align:left;border:1px solid rgba(205,169,115,.2);background:rgba(27,23,18,.8);color:#e7d8c2;cursor:pointer}
+.graph-key button:hover{border-color:#cba36e;background:rgba(100,73,42,.28)}
+.graph-key span{color:#c5a477;font:8px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.graph-key strong{font:11px 'IBM Plex Mono',monospace;font-weight:500}
+.graph-key small{color:#a99b87;font:10px 'DM Sans',sans-serif;line-height:1.45}
+.graph-caveat{margin:15px 0 0;color:#91836f;font:9px 'IBM Plex Mono',monospace;line-height:1.7;letter-spacing:.04em}
+@media(max-width:700px){
+ .graph-launch{align-items:stretch;flex-direction:column;padding:15px}
+ .graph-launch .back-button{width:100%}
+ .global-graph{padding:12px 8px}
+ .relationship-svg{min-height:260px}
+ .graph-node text{font-size:9px}
+ .graph-edge-label{font-size:6px}
+ .graph-key{grid-template-columns:1fr 1fr}
+ .graph-controls{gap:8px}
+ .graph-controls select{width:100%}
+ .graph-controls>span{margin-left:0}
+}
